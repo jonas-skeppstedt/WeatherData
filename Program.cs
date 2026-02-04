@@ -8,11 +8,7 @@ namespace WeatherData
     {
         static void Main(string[] args)
         {
-            Setup.Configure();
-
-            var menuManager = new MenuManager();
-
-            var weatherApplication = new WeatherApplication(menuManager);
+            var weatherApplication = Setup.Configure();
             weatherApplication.Start();
         }
     }

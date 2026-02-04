@@ -9,5 +9,7 @@ namespace WeatherData.Enums
     internal enum MenuType
     {
         MainMenu,
+        InsideMenu,
+        OutsideMenu,
     }
 }

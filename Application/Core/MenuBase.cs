@@ -10,6 +10,12 @@ namespace WeatherData.Application.Core
 {
     internal abstract class MenuBase : IMenu
     {
+        public MenuManager _menuManager { get; set; }
+        protected MenuBase(MenuManager menuManager)
+        {
+            _menuManager = menuManager;
+        }
+
         public abstract MenuType Type { get; }
 
         public abstract MenuState Show();

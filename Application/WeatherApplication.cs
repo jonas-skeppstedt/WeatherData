@@ -18,8 +18,6 @@ namespace WeatherData.Application
 
         public void Start()
         {
-            var mainMenu = new MainMenu();
-            _menuManager.SetMenu(mainMenu);
 
             _menuManager.Run();
         }

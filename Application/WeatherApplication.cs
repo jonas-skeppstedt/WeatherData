@@ -18,7 +18,6 @@ namespace WeatherData.Application
 
         public void Start()
         {
-
             _menuManager.Run();
         }
     }

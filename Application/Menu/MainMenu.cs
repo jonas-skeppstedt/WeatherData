@@ -18,23 +18,18 @@ namespace WeatherData.Application.Menu
 
         public override MenuState Show()
         {
-            Console.WriteLine("Inne i menyn");
+            int selection = _menuManager.RenderMenu<MainMenuOption>("Main menu");
 
-            
+            if (selection == -1) selection = (int)MainMenuOption.Exit;
 
-            ConsoleKeyInfo key = Console.ReadKey(true);
-
-
-            switch(key.Key)
+            switch ((MainMenuOption)selection)
             {
-                case ConsoleKey.I:
-                    return _menuManager.NavigateTo(MenuType.InsideMenu);
-                case ConsoleKey.O:
-                    return _menuManager.NavigateTo(MenuType.OutsideMenu);
+                case MainMenuOption.Inside: return _menuManager.NavigateTo(MenuType.InsideMenu);
+                case MainMenuOption.Outside: return _menuManager.NavigateTo(MenuType.OutsideMenu);
+                case MainMenuOption.Exit: return _menuManager.NavigateTo(MenuType.ExitMenu);
             }
 
-            Console.ReadKey(true);
-            return MenuState.Back;
+            return MenuState.None;
         }
 
     }

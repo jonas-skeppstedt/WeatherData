@@ -10,6 +10,7 @@ namespace WeatherData.Enums
     {
         Inside,
         Outside,
+        Exit,
 
     }
 }

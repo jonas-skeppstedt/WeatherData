@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using WeatherData.Application;
 using WeatherData.Application.Core;
 using WeatherData.Application.Menu;
+using WeatherData.Application.Services;
 
 namespace WeatherData.Startup
 {
@@ -13,15 +14,22 @@ namespace WeatherData.Startup
     {
         public static WeatherApplication Configure()
         {
-            
             ConfigureConsole();
+
+            var weatherDataService = new WeatherDataService();
+
             var menuManager = new MenuManager();
+
             var mainMenu = new MainMenu(menuManager);
-            var insideMenu = new InsideMenu(menuManager);
-            var outsideMenu = new OutsideMenu(menuManager);
+            var insideMenu = new InsideMenu(menuManager, weatherDataService);
+            var outsideMenu = new OutsideMenu(menuManager, weatherDataService);
+            var exitMenu = new ExitMenu(menuManager);
+
             menuManager.SetMenu(mainMenu);
             menuManager.SetMenu(insideMenu);
             menuManager.SetMenu(outsideMenu);
+            menuManager.SetMenu(exitMenu);
+
             var weatherApplication = new WeatherApplication(menuManager);
             return weatherApplication;
 
@@ -31,8 +39,5 @@ namespace WeatherData.Startup
         {
             Console.CursorVisible = false;
         }
-
-
-
     }
 }

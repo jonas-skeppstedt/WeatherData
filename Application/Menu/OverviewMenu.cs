@@ -12,11 +12,13 @@ namespace WeatherData.Application.Menu
     internal class OverviewMenu : MenuBase
     {
         private readonly WeatherDataService _data;
+        private readonly TemporaryService _helper;
         public override MenuType Type => MenuType.OverviewMenu;
 
-        public OverviewMenu(MenuManager menuManager, WeatherDataService weatherDataService) : base(menuManager)
+        public OverviewMenu(MenuManager menuManager, WeatherDataService weatherDataService, TemporaryService temporaryService) : base(menuManager)
         {
             _data = weatherDataService;
+            _helper = temporaryService;
         }
 
         public override MenuState Show()

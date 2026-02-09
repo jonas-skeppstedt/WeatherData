@@ -1,0 +1,41 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using WeatherData.Application.Core;
+using WeatherData.Enums;
+
+namespace WeatherData.Application.Services
+{
+    internal class TemporaryService
+    {
+        private readonly MenuManager _menuManager;
+        private readonly WeatherDataService _data;
+        public TemporaryService(MenuManager menuManager, WeatherDataService weatherDataService)
+        {
+            _menuManager = menuManager;
+            _data = weatherDataService;
+        }
+
+        public MenuState HandleAvgTempBasedOnDate(string location)
+        {
+            string date = "";
+            var regex = new Regex(@"\d{4}-\d{2}-\d{2}");
+
+            do
+            {
+                date = _menuManager.RenderPromt("Enter a valid date (yyyy-MM-dd): "); // Save promt as property DRY?
+
+            } while (string.IsNullOrEmpty(date) || !regex.Match(date).Success);
+
+            string avgTemp = _data.AvgTemperatureDay(date, location);
+
+            _menuManager.RenderResult(avgTemp);
+
+            return MenuState.None;
+        }
+
+    }
+}

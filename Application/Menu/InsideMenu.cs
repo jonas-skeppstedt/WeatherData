@@ -14,9 +14,11 @@ namespace WeatherData.Application.Menu
     internal class InsideMenu : MenuBase
     {
         private readonly WeatherDataService _data;
-        public InsideMenu(MenuManager menuManager, WeatherDataService weatherDataService) : base(menuManager)
+        private readonly TemporaryService _helper;
+        public InsideMenu(MenuManager menuManager, WeatherDataService weatherDataService, TemporaryService temporaryService) : base(menuManager)
         {
             _data = weatherDataService;
+            _helper = temporaryService;
         }
 
         public override MenuType Type => MenuType.InsideMenu;
@@ -29,7 +31,7 @@ namespace WeatherData.Application.Menu
 
             switch ((InsideMenuOption)selected) // Placeholders
             {
-                case InsideMenuOption.Avg_temp_based_on_date: return HandleAvgTempBasedOnDate();
+                case InsideMenuOption.Avg_temp_based_on_date: return _helper.HandleAvgTempBasedOnDate("Inne");
                 case InsideMenuOption.Avg_temp_hottest_to_coldest_day: return MenuState.None;
                 case InsideMenuOption.Avg_humidity_dryest_to_most_humid_day: return MenuState.None;
                 case InsideMenuOption.Least_to_highest_risk_of_mold: return MenuState.None;
@@ -37,22 +39,5 @@ namespace WeatherData.Application.Menu
             }
         }
 
-        private MenuState HandleAvgTempBasedOnDate()
-        {
-            string date = "";
-            var regex = new Regex(@"\d{4}-\d{2}-\d{2}");
-
-            do
-            {
-                date = _menuManager.RenderPromt("Enter a valid date (yyyy-MM-dd): "); // Save promt as property DRY?
-
-            } while (string.IsNullOrEmpty(date) || !regex.Match(date).Success);
-
-            string avgTemp = _data.AvgTemperatureDay(date, "Inne");
-
-            _menuManager.RenderResult(avgTemp);
-
-            return MenuState.None;
-        }
     }
 }

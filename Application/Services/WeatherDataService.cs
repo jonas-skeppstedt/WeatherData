@@ -99,16 +99,53 @@ namespace WeatherData.Application.Services
             try
             {
                 avgTemp = temperatures.Average();
-                return $"Average temperature '{englishLocation}' for the selected date '{date}' is {avgTemp:F2} degrees!";
+
+                string s = "";
+
+                if (englishLocation == "inside")
+                {
+                    s = $"Average temperature '{englishLocation}' for the selected date '{date}' is {avgTemp:F2} degrees!";
+                }
+                else
+                {
+                    double avgHumidities = AvgHumidityDay(regex, englishLocation);
+
+                    s = $"Average temperature and humidity '{englishLocation}' for the selected date '{date}' is {avgTemp:F2} degrees and {avgHumidities:F2}%!";
+                }
+
+                return s;
             }
             catch
             {
-                return $"There is no temperature data '{englishLocation}' for the selected date '{date}'.";
+                string s = "";
+
+                if (englishLocation == "inside")
+                {
+                    s = $"There is no temperature data '{englishLocation}' for the selected date '{date}'.";
+                }
+                else 
+                { 
+                    s = $"There is no temperature or humidity data '{englishLocation}' for the selected date '{date}'.";
+                }
+
+                return s;
             }
         }
-        public void AvgHumidityDay()
+        public double AvgHumidityDay(Regex regex, string englishLocation)
         {
+            List<int> humidities = new List<int>();
 
+            foreach (string row in _tempdata)
+            {
+                var match = regex.Match(row);
+
+                if (match.Success)
+                {
+                    humidities.Add(int.Parse(match.Groups["humidity"].Value));
+                }
+            }
+
+            return humidities.Average();
         }
         
     }

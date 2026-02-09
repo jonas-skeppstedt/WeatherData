@@ -87,5 +87,27 @@ namespace WeatherData.Application.Core
             return selection;
         }
 
+        public string RenderPromt(string promt)
+        {
+            Console.Clear();
+            Console.Write(promt);
+
+            Console.CursorVisible = true;
+            string input = Console.ReadLine();
+            Console.CursorVisible = false;
+
+            return input;
+        }
+
+        public void RenderResult(string result)
+        {
+            Console.WriteLine(result);
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.WriteLine("\nPress any key to continue..");
+            Console.ResetColor();
+
+            Console.ReadKey(true);
+        }
+
     }
 }

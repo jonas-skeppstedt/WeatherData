@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace WeatherData.Application.Services
@@ -12,12 +14,32 @@ namespace WeatherData.Application.Services
 
         public WeatherDataService()
         {
-            _tempdata = Helpers.FileReader.ReadLines(Path.Combine(AppContext.BaseDirectory, "Resources", "tempdata.txt"));
+            _tempdata = GetSpecifiedData();
+        }
+
+        private List<string> GetSpecifiedData()
+        {
+            List<string> basetempdata = Helpers.FileReader.ReadLines(Path.Combine(AppContext.BaseDirectory, "Resources", "tempdata.txt"));
+            var regex = new Regex(@"(2016-(0[6-9]|1[0-2])-\d{2})");
+
+            List<string> tempdata = new List<string>();
+
+            foreach (var line in basetempdata)
+            {
+                var match = regex.Match(line);
+
+                if (match.Success)
+                {
+                    tempdata.Add(line);
+                }
+            }
+
+            return tempdata;
         }
 
         public string AvgTempAndHumidityOutside()
         {
-            return _tempdata[0]; // Placeholder
+            return ""; // Placeholder
         }
         public void HotToColdestDayOutside()
         {
@@ -55,9 +77,34 @@ namespace WeatherData.Application.Services
         {
 
         }
-        public void AvgTemperatureDay()
+        public string AvgTemperatureDay(string date, string location)
         {
+            var regex = new Regex($@"(?<date>{date}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
 
+            List<double> temperatures = new List<double>();
+
+            foreach (string row in _tempdata)
+            {
+                var match = regex.Match(row);
+
+                if (match.Success)
+                {
+                    temperatures.Add(double.Parse(match.Groups["temp"].Value.Replace(".", ",")));
+                }
+            }
+
+            double avgTemp = 0;
+            string englishLocation = (location.ToLower() == "inne" ? "inside" : "outside");
+
+            try
+            {
+                avgTemp = temperatures.Average();
+                return $"Average temperature '{englishLocation}' for the selected date '{date}' is {avgTemp:F2} degrees!";
+            }
+            catch
+            {
+                return $"There is no temperature data '{englishLocation}' for the selected date '{date}'.";
+            }
         }
         public void AvgHumidityDay()
         {

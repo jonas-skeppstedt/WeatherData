@@ -26,6 +26,7 @@ namespace WeatherData.Application.Menu
             {
                 case MainMenuOption.Inside: return _menuManager.NavigateTo(MenuType.InsideMenu);
                 case MainMenuOption.Outside: return _menuManager.NavigateTo(MenuType.OutsideMenu);
+                case MainMenuOption.Overview: return _menuManager.NavigateTo(MenuType.ReadOrWriteMenu);
                 case MainMenuOption.Exit: return _menuManager.NavigateTo(MenuType.ExitMenu);
             }
 

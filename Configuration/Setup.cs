@@ -23,16 +23,19 @@ namespace WeatherData.Startup
             var mainMenu = new MainMenu(menuManager);
             var insideMenu = new InsideMenu(menuManager, weatherDataService);
             var outsideMenu = new OutsideMenu(menuManager, weatherDataService);
+            var readOrWriteMenu = new ReadOrWriteMenu(menuManager);
+            var overviewMenu = new OverviewMenu(menuManager, weatherDataService);
             var exitMenu = new ExitMenu(menuManager);
 
             menuManager.SetMenu(mainMenu);
             menuManager.SetMenu(insideMenu);
             menuManager.SetMenu(outsideMenu);
+            menuManager.SetMenu(readOrWriteMenu);
+            menuManager.SetMenu(overviewMenu);
             menuManager.SetMenu(exitMenu);
 
             var weatherApplication = new WeatherApplication(menuManager);
             return weatherApplication;
-
         }
 
         private static void ConfigureConsole()

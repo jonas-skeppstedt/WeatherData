@@ -11,6 +11,8 @@ namespace WeatherData.Enums
         MainMenu,
         InsideMenu,
         OutsideMenu,
+        ReadOrWriteMenu,
+        OverviewMenu,
         ExitMenu,
     }
 }

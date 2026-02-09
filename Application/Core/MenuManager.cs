@@ -13,6 +13,7 @@ namespace WeatherData.Application.Core
     {
         private Dictionary<MenuType, IMenu> _menus = new Dictionary<MenuType, IMenu>();
         private Stack<MenuType> _stack = new Stack<MenuType>();
+        public string overviewMenuAlternative = "";
 
         public void SetMenu(IMenu menu)
         {

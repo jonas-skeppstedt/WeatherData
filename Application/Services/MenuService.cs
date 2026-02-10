@@ -9,11 +9,11 @@ using WeatherData.Enums;
 
 namespace WeatherData.Application.Services
 {
-    internal class TemporaryService
+    internal class MenuService
     {
         private readonly MenuManager _menuManager;
         private readonly WeatherDataService _data;
-        public TemporaryService(MenuManager menuManager, WeatherDataService weatherDataService)
+        public MenuService(MenuManager menuManager, WeatherDataService weatherDataService)
         {
             _menuManager = menuManager;
             _data = weatherDataService;
@@ -37,5 +37,16 @@ namespace WeatherData.Application.Services
             return MenuState.None;
         }
 
+
+        public MenuState HandleHotestToColdestDates(string location)
+        {
+            var result = _data.HotToColdestDay(location);
+            foreach (var item in result)
+            {
+                Console.WriteLine(item);
+            }
+            Console.ReadKey(true);
+            return MenuState.None;
+        }
     }
 }

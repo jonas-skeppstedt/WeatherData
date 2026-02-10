@@ -19,13 +19,13 @@ namespace WeatherData.Startup
             var menuManager = new MenuManager();
 
             var weatherDataService = new WeatherDataService();
-            var temporaryService = new TemporaryService(menuManager, weatherDataService);
+            var menuService = new MenuService(menuManager, weatherDataService);
 
             var mainMenu = new MainMenu(menuManager);
-            var insideMenu = new InsideMenu(menuManager, weatherDataService, temporaryService);
-            var outsideMenu = new OutsideMenu(menuManager, weatherDataService, temporaryService);
+            var insideMenu = new InsideMenu(menuManager, menuService);
+            var outsideMenu = new OutsideMenu(menuManager, menuService);
             var readOrWriteMenu = new ReadOrWriteMenu(menuManager);
-            var overviewMenu = new OverviewMenu(menuManager, weatherDataService, temporaryService);
+            var overviewMenu = new OverviewMenu(menuManager, menuService);
             var exitMenu = new ExitMenu(menuManager);
 
             menuManager.SetMenu(mainMenu);

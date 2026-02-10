@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace WeatherData.Application.Services
 {
@@ -37,12 +39,50 @@ namespace WeatherData.Application.Services
             return tempdata;
         }
 
-        public string AvgTempAndHumidityOutside()
+        //public string AvgTempAndHumidityOutside()
+        //{
+        //    return ""; // Placeholder
+        //}
+
+        public List<string> HotToColdestDay(string location)
         {
-            return ""; // Placeholder
-        }
-        public void HotToColdestDayOutside()
-        {
+            // sort hotest to coldest day for all data acording to avg temperature 
+            var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
+
+            Dictionary<string, List<double>> name = new();
+
+            foreach (string row in _tempdata)
+            {
+                var match = regex.Match(row);
+
+                if (match.Success)
+                {
+                    string date = match.Groups["date"].Value;
+                    double temp = double.Parse(match.Groups["temp"].Value.Replace(".", ","));
+                    if (name.ContainsKey(date))
+                    {
+                        name[date].Add(temp);
+                    }
+                    else
+                    {
+                        name[date] = new List<double> { temp };
+                    }
+                }
+            }
+
+            List<double> temperatures = new();
+
+
+            Dictionary<string, double> avgTempPerDate= new();
+
+            for(int i = 0; i < name.Count; i++)
+            {
+                avgTempPerDate.Add(name.ElementAt(i).Key, name.ElementAt(i).Value.Average());
+            }
+
+            List<string> result = avgTempPerDate.OrderByDescending(d => d.Value).Select(d => $"Date: {d.Key} average temp: {d.Value:F2} degrees").ToList();
+
+            return result;
 
         }
         public void DryToHumidDayOutside()

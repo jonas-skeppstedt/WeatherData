@@ -13,12 +13,11 @@ namespace WeatherData.Application.Menu
 {
     internal class InsideMenu : MenuBase
     {
-        private readonly WeatherDataService _data;
-        private readonly TemporaryService _helper;
-        public InsideMenu(MenuManager menuManager, WeatherDataService weatherDataService, TemporaryService temporaryService) : base(menuManager)
+        
+        private readonly MenuService _menuService;
+        public InsideMenu(MenuManager menuManager, MenuService menuService) : base(menuManager)
         {
-            _data = weatherDataService;
-            _helper = temporaryService;
+            _menuService = menuService;
         }
 
         public override MenuType Type => MenuType.InsideMenu;
@@ -31,8 +30,8 @@ namespace WeatherData.Application.Menu
 
             switch ((InsideMenuOption)selected) // Placeholders
             {
-                case InsideMenuOption.Avg_temp_based_on_date: return _helper.HandleAvgTempBasedOnDate("Inne");
-                case InsideMenuOption.Avg_temp_hottest_to_coldest_day: return MenuState.None;
+                case InsideMenuOption.Avg_temp_based_on_date: return _menuService.HandleAvgTempBasedOnDate("Inne");
+                case InsideMenuOption.Avg_temp_hottest_to_coldest_day: return _menuService.HandleHotestToColdestDates("Inne");
                 case InsideMenuOption.Avg_humidity_dryest_to_most_humid_day: return MenuState.None;
                 case InsideMenuOption.Least_to_highest_risk_of_mold: return MenuState.None;
                 default: throw new NotImplementedException();

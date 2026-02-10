@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using WeatherData.Application;
 using WeatherData.Application.Core;
 using WeatherData.Application.Menu;
+using WeatherData.Application.Presentation;
 using WeatherData.Application.Services;
 
 namespace WeatherData.Startup
@@ -15,8 +16,8 @@ namespace WeatherData.Startup
         public static WeatherApplication Configure()
         {
             ConfigureConsole();
-
-            var menuManager = new MenuManager();
+            var renderer = new Renderer();
+            var menuManager = new MenuManager(renderer);
 
             var weatherDataService = new WeatherDataService();
             var menuService = new MenuService(menuManager, weatherDataService);

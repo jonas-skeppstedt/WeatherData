@@ -39,14 +39,8 @@ namespace WeatherData.Application.Services
             return tempdata;
         }
 
-        //public string AvgTempAndHumidityOutside()
-        //{
-        //    return ""; // Placeholder
-        //}
-
         public List<string> HotToColdestDay(string location)
         {
-            // sort hotest to coldest day for all data acording to avg temperature 
             var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
 
             Dictionary<string, List<double>> name = new();
@@ -70,8 +64,6 @@ namespace WeatherData.Application.Services
                 }
             }
 
-            List<double> temperatures = new();
-
 
             Dictionary<string, double> avgTempPerDate= new();
 
@@ -84,6 +76,7 @@ namespace WeatherData.Application.Services
 
             return result;
 
+            
         }
         public void DryToHumidDayOutside()
         {

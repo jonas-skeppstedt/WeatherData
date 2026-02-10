@@ -5,15 +5,22 @@ using System.Text;
 using System.Threading.Tasks;
 using WeatherData.Application.Interfaces;
 using WeatherData.Application.Menu;
+using WeatherData.Application.Presentation;
 using WeatherData.Enums;
 
 namespace WeatherData.Application.Core
 {
     internal class MenuManager
     {
+        private readonly Renderer _renderer;
         private Dictionary<MenuType, IMenu> _menus = new Dictionary<MenuType, IMenu>();
         private Stack<MenuType> _stack = new Stack<MenuType>();
         public string overviewMenuAlternative = "";
+
+        public MenuManager(Renderer renderer)
+        {
+            _renderer = renderer;
+        }
 
         public void SetMenu(IMenu menu)
         {
@@ -49,65 +56,25 @@ namespace WeatherData.Application.Core
 
         public int RenderMenu<T>(string menuHeader) where T : Enum
         {
-            var mainMenuAlternatives = Enum.GetNames(typeof(T))
-                .Select((e, index) => $"{index + 1}. {e.Replace('_', ' ')}")
-                .ToList();
-
-            bool selected = false;
-            int selection = 0;
-
-            while (!selected)
-            {
-                Console.SetCursorPosition(0, 0);
-
-                Console.WriteLine(menuHeader);
-
-                for (int i = 0; i < mainMenuAlternatives.Count; i++)
-                {
-                    if (i == selection)
-                    {
-                        Console.ForegroundColor = ConsoleColor.Green;
-                    }
-
-                    Console.WriteLine(mainMenuAlternatives[i]);
-                    Console.ResetColor();
-                }
-
-                ConsoleKeyInfo key = Console.ReadKey(true);
-
-                switch (key.Key)
-                {
-                    case ConsoleKey.UpArrow: if (selection > 0) selection--; break;
-                    case ConsoleKey.DownArrow: if (selection < mainMenuAlternatives.Count - 1) selection++; break;
-                    case ConsoleKey.Enter: selected = true; break;
-                    case ConsoleKey.Escape: return -1;
-                }
-            }
-
-            return selection;
+            return _renderer.RenderMenu<T>(menuHeader);
         }
 
         public string RenderPromt(string promt)
         {
-            Console.Clear();
-            Console.Write(promt);
-
-            Console.CursorVisible = true;
-            string input = Console.ReadLine();
-            Console.CursorVisible = false;
-
-            return input;
+            return _renderer.RenderPromt(promt);
         }
 
         public void RenderResult(string result)
         {
-            Console.WriteLine(result);
-            Console.ForegroundColor = ConsoleColor.DarkGray;
-            Console.WriteLine("\nPress any key to continue..");
-            Console.ResetColor();
-
-            Console.ReadKey(true);
+            _renderer.RenderResult(result);
         }
 
+        public void RenderResult(List<string> package)
+        {
+            foreach (var row in package)
+            {
+                _renderer.RenderResult(row);
+            }
+        }
     }
 }

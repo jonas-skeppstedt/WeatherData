@@ -41,12 +41,12 @@ namespace WeatherData.Application.Services
         public MenuState HandleHotestToColdestDates(string location)
         {
             var result = _data.HotToColdestDay(location);
-            foreach (var item in result)
-            {
-                Console.WriteLine(item);
-            }
+
+            _menuManager.RenderResult(result);
+
             Console.ReadKey(true);
             return MenuState.None;
         }
+
     }
 }

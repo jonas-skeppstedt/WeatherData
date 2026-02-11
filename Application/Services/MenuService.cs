@@ -44,7 +44,6 @@ namespace WeatherData.Application.Services
 
             _menuManager.RenderResult(result);
 
-            Console.ReadKey(true);
             return MenuState.None;
         }
 

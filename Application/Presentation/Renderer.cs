@@ -69,5 +69,21 @@ namespace WeatherData.Application.Presentation
 
             Console.ReadKey(true);
         }
+
+        public void RenderResult(List<string> result)
+        {
+            Console.Clear();
+
+            foreach (var row in result)
+            {
+                Console.WriteLine(row);
+            }
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.WriteLine("\nPress any key to continue..");
+            Console.ResetColor();
+
+            Console.ReadKey(true);
+        }
+
     }
 }

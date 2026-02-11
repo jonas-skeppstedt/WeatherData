@@ -69,12 +69,9 @@ namespace WeatherData.Application.Core
             _renderer.RenderResult(result);
         }
 
-        public void RenderResult(List<string> package)
+        public void RenderResult(List<string> result)
         {
-            foreach (var row in package)
-            {
-                _renderer.RenderResult(row);
-            }
+            _renderer.RenderResult(result);
         }
     }
 }

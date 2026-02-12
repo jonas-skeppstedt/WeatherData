@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using WeatherData.Enums;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace WeatherData.Application.Services
@@ -65,12 +66,41 @@ namespace WeatherData.Application.Services
         {
 
         }
-        public void MeterologicalSeason(string season)
+        public string MeterologicalSeason(SeasonTemperature temp)
         {
-            var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>Ute).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
+            var tempDict = BuildBaseDictionary("Ute", "temp");
 
-            var temps = BuildAverageDictionary;
-            // In progress 
+            var avgTempDict = BuildAverageDictionary(tempDict);
+
+            DateTime date = new DateTime(2016,08,14);
+
+            string result = "";
+
+            bool success = false;
+
+            for(int i = 0; i < avgTempDict.Count - 4; i++)
+            {
+                if (DateTime.Parse(avgTempDict.ElementAt(i).Key) < date || avgTempDict.ElementAt(i).Value > (int)temp)
+                {
+                    continue;
+                }
+
+                for(int j = i; j < i + 4; j++)
+                {
+                    if(avgTempDict.ElementAt(j).Value > (int)temp)
+                    {
+                        break;
+                    }
+                    success = true;
+                }
+                
+                if(!success) continue;
+                
+                result = avgTempDict.ElementAt(i + 4).Key;
+                break;
+            }
+
+            return result;
         }
 
         public void AvgTempInside()

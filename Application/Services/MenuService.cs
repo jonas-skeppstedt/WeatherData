@@ -57,5 +57,16 @@ namespace WeatherData.Application.Services
         }
 
 
+        public MenuState HandleMeterologicalSeason(SeasonTemperature e)
+        {
+
+            var result = _data.MeterologicalSeason(e);
+
+            _menuManager.RenderResult(result);
+
+            return MenuState.None;
+        }
+
+
     }
 }

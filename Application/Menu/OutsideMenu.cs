@@ -30,7 +30,7 @@ namespace WeatherData.Application.Menu
             {
                 case OutsideMenuOption.Avg_temp_and_humidity_per_day_based_on_dates: return _menuService.HandleAvgTempBasedOnDate("Ute");
                 case OutsideMenuOption.Avg_temp_hottest_to_coldest_day: return _menuService.HandleHotestToColdestDates("Ute");
-                case OutsideMenuOption.Avg_humidity_dryest_to_most_humid_day: return MenuState.None;
+                case OutsideMenuOption.Avg_humidity_dryest_to_most_humid_day: return _menuService.HandleDryToHumidDay("Ute");
                 case OutsideMenuOption.Least_to_highest_risk_of_mold: return MenuState.None;
                 case OutsideMenuOption.Meterological_autumn: return MenuState.None;
                 case OutsideMenuOption.Meterological_winter: return MenuState.None;

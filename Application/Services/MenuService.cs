@@ -47,5 +47,15 @@ namespace WeatherData.Application.Services
             return MenuState.None;
         }
 
+        public MenuState HandleDryToHumidDay(string location)
+        {
+            var result = _data.DryToHumidDayOutside(location);
+
+            _menuManager.RenderResult(result);
+
+            return MenuState.None;
+        }
+
+
     }
 }

@@ -78,8 +78,45 @@ namespace WeatherData.Application.Services
 
             
         }
-        public void DryToHumidDayOutside()
+        public List<string> DryToHumidDayOutside(string location)
         {
+           
+
+            var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
+
+
+            Dictionary<string, List<double>> name = new();
+
+            foreach (string row in _tempdata)
+            {
+                var match = regex.Match(row);
+
+                if (match.Success)
+                {
+                    string date = match.Groups["date"].Value;
+                    double humidity = double.Parse(match.Groups["humidity"].Value);
+                    if (name.ContainsKey(date))
+                    {
+                        name[date].Add(humidity);
+                    }
+                    else
+                    {
+                        name[date] = new List<double> { humidity};
+                    }
+                }
+            }
+
+
+            Dictionary<string, double> avghumityPerDate = new();
+
+            for (int i = 0; i < name.Count; i++)
+            {
+                avghumityPerDate.Add(name.ElementAt(i).Key, name.ElementAt(i).Value.Average());
+            }
+
+            List<string> result = avghumityPerDate.OrderBy(d => d.Value).Select(d => $"Date: {d.Key} average humity: {d.Value:F2} %").ToList();
+
+            return result;
 
         }
         public void LeastToHighestMoldRisk()
@@ -180,6 +217,7 @@ namespace WeatherData.Application.Services
 
             return humidities.Average();
         }
+        
         
     }
 }

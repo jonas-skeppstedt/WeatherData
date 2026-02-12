@@ -36,8 +36,6 @@ namespace WeatherData.Application.Services
 
             return MenuState.None;
         }
-
-
         public MenuState HandleHotestToColdestDates(string location)
         {
             var result = _data.HotToColdestDay(location);
@@ -46,7 +44,6 @@ namespace WeatherData.Application.Services
 
             return MenuState.None;
         }
-
         public MenuState HandleDryToHumidDay(string location)
         {
             var result = _data.DryToHumidDay(location);
@@ -55,18 +52,22 @@ namespace WeatherData.Application.Services
 
             return MenuState.None;
         }
-
-
         public MenuState HandleMeterologicalSeason(SeasonTemperature e)
         {
-
             var result = _data.MeterologicalSeason(e);
 
             _menuManager.RenderResult(result);
 
             return MenuState.None;
         }
+        public MenuState HandleMoldRisk(string location)
+        {
+            var result = _data.LeastToHighestMoldRisk(location);
 
+            _menuManager.RenderResult(result);
+
+            return MenuState.None;
+        }
 
     }
 }

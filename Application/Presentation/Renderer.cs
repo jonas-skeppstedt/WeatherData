@@ -47,7 +47,6 @@ namespace WeatherData.Application.Presentation
 
             return selection;
         }
-
         public string RenderPromt(string promt)
         {
             Console.Clear();
@@ -59,9 +58,10 @@ namespace WeatherData.Application.Presentation
 
             return input;
         }
-
         public void RenderResult(string result)
         {
+            Console.Clear();
+
             Console.WriteLine(result);
             Console.ForegroundColor = ConsoleColor.DarkGray;
             Console.WriteLine("\nPress any key to continue..");
@@ -69,7 +69,6 @@ namespace WeatherData.Application.Presentation
 
             Console.ReadKey(true);
         }
-
         public void RenderResult(List<string> result)
         {
             Console.Clear();

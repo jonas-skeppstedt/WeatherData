@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -41,105 +42,38 @@ namespace WeatherData.Application.Services
 
         public List<string> HotToColdestDay(string location)
         {
-            var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
+            var dateAndTemperature = BuildBaseDictionary(location, "temp");
 
-            Dictionary<string, List<double>> name = new();
-
-            foreach (string row in _tempdata)
-            {
-                var match = regex.Match(row);
-
-                if (match.Success)
-                {
-                    string date = match.Groups["date"].Value;
-                    double temp = double.Parse(match.Groups["temp"].Value.Replace(".", ","));
-                    if (name.ContainsKey(date))
-                    {
-                        name[date].Add(temp);
-                    }
-                    else
-                    {
-                        name[date] = new List<double> { temp };
-                    }
-                }
-            }
-
-
-            Dictionary<string, double> avgTempPerDate= new();
-
-            for(int i = 0; i < name.Count; i++)
-            {
-                avgTempPerDate.Add(name.ElementAt(i).Key, name.ElementAt(i).Value.Average());
-            }
+            var avgTempPerDate = BuildAverageDictionary(dateAndTemperature);
 
             List<string> result = avgTempPerDate.OrderByDescending(d => d.Value).Select(d => $"Date: {d.Key} average temp: {d.Value:F2} degrees").ToList();
 
             return result;
-
-            
         }
-        public List<string> DryToHumidDayOutside(string location)
+
+        public List<string> DryToHumidDay(string location)
         {
-           
+            var dateAndHumidity = BuildBaseDictionary(location, "humidity");
 
-            var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
+            var avgHumidityPerDate = BuildAverageDictionary(dateAndHumidity);
 
-
-            Dictionary<string, List<double>> name = new();
-
-            foreach (string row in _tempdata)
-            {
-                var match = regex.Match(row);
-
-                if (match.Success)
-                {
-                    string date = match.Groups["date"].Value;
-                    double humidity = double.Parse(match.Groups["humidity"].Value);
-                    if (name.ContainsKey(date))
-                    {
-                        name[date].Add(humidity);
-                    }
-                    else
-                    {
-                        name[date] = new List<double> { humidity};
-                    }
-                }
-            }
-
-
-            Dictionary<string, double> avghumityPerDate = new();
-
-            for (int i = 0; i < name.Count; i++)
-            {
-                avghumityPerDate.Add(name.ElementAt(i).Key, name.ElementAt(i).Value.Average());
-            }
-
-            List<string> result = avghumityPerDate.OrderBy(d => d.Value).Select(d => $"Date: {d.Key} average humity: {d.Value:F2} %").ToList();
+            List<string> result = avgHumidityPerDate.OrderBy(d => d.Value).Select(d => $"Date: {d.Key} average humidity: {d.Value:F2} %").ToList();
 
             return result;
-
         }
         public void LeastToHighestMoldRisk()
         {
 
         }
-        public void MeterologicalAutumn()
+        public void MeterologicalSeason(string season)
         {
+            var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>Ute).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
 
+            var temps = BuildAverageDictionary;
+            // In progress 
         }
-        public void MeterologicalWinter()
-        {
 
-        }
         public void AvgTempInside()
-        {
-
-        }
-        public void HotToColdestDayInside()
-        {
-
-        }
-        public void DryToMostHumidityInside()
         {
 
         }
@@ -217,7 +151,48 @@ namespace WeatherData.Application.Services
 
             return humidities.Average();
         }
-        
-        
+
+
+
+        //Class helpers
+        private Dictionary<string, double> BuildAverageDictionary(Dictionary<string, List<double>> dict)
+        {
+            var avgWeatherInfoPerDate = new Dictionary<string, double>();
+
+            for (int i = 0; i < dict.Count; i++)
+            {
+                avgWeatherInfoPerDate.Add(dict.ElementAt(i).Key, dict.ElementAt(i).Value.Average());
+            }
+
+            return avgWeatherInfoPerDate;
+        }
+
+        private Dictionary<string, List<double>> BuildBaseDictionary(string location, string valueGroup)
+        {
+            var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
+            var dateAndValue = new Dictionary<string, List<double>>();
+
+            foreach (string row in _tempdata)
+            {
+                var match = regex.Match(row);
+
+                if (match.Success)
+                {
+                    string date = match.Groups["date"].Value;
+                    double value = double.Parse(match.Groups[valueGroup].Value.Replace(".", ","));
+                    if (dateAndValue.ContainsKey(date))
+                    {
+                        dateAndValue[date].Add(value);
+                    }
+                    else
+                    {
+                        dateAndValue[date] = new List<double> { value };
+                    }
+                }
+            }
+
+            return dateAndValue;
+        }
+
     }
 }

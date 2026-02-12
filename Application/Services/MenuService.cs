@@ -49,7 +49,7 @@ namespace WeatherData.Application.Services
 
         public MenuState HandleDryToHumidDay(string location)
         {
-            var result = _data.DryToHumidDayOutside(location);
+            var result = _data.DryToHumidDay(location);
 
             _menuManager.RenderResult(result);
 

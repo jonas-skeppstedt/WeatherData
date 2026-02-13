@@ -89,6 +89,7 @@ namespace WeatherData.Application.Presentation
 
         private void ClearConsoleFull()
         {
+            Console.Clear();
             Console.Write("\u001b[3J\u001b[H\u001b[2J");
           
         }

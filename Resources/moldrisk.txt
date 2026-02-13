@@ -1,0 +1,16 @@
+Inne
+	06: 0,00% moldrisk
+	07: 0,00% moldrisk
+	08: 0,00% moldrisk
+	09: 0,00% moldrisk
+	10: 0,00% moldrisk
+	11: 0,00% moldrisk
+	12: 0,00% moldrisk
+Ute
+	06: 4,00% moldrisk
+	07: 0,00% moldrisk
+	08: 0,00% moldrisk
+	09: 0,37% moldrisk
+	10: 0,42% moldrisk
+	11: 2,41% moldrisk
+	12: 1,85% moldrisk

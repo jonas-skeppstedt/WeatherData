@@ -1,0 +1,16 @@
+Inne
+	06: 24,70 degrees
+	07: 26,28 degrees
+	08: 25,57 degrees
+	09: 23,31 degrees
+	10: 22,41 degrees
+	11: 22,78 degrees
+	12: 21,84 degrees
+Ute
+	06: 15,85 degrees
+	07: 20,24 degrees
+	08: 18,07 degrees
+	09: 16,16 degrees
+	10: 8,18 degrees
+	11: 3,31 degrees
+	12: 2,51 degrees

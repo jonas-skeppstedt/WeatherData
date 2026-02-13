@@ -14,7 +14,12 @@ namespace WeatherData.Helpers
         {
             var fullPath = Path.Combine(path, fileName);
             if (!File.Exists(fullPath))
-                throw new Exception("No file found on filepath");
+            {
+                return new List<string>()
+                {
+                    $"No file found on filepath: {fileName}"
+                };
+            }
 
             var fileList = new List<string>();
             using (var reader = new StreamReader(fullPath))

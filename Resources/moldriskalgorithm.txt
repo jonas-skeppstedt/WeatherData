@@ -1,0 +1,8 @@
+=== MOLD RISK ALGORITHM ===
+
+risk = h * t * 100, where:
+  h = Clamp((relative humidity - 75) / 25, 0, 1)
+  t = Clamp(temperature / 50, 0, 1)
+
+Conditions: min relative humidity 75%, temperature 0–50°C.
+If relative humidity < 75% or temperature outside range: risk = 0.

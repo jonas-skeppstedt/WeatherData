@@ -20,7 +20,8 @@ namespace WeatherData.Startup
             var menuManager = new MenuManager(renderer);
 
             var weatherDataService = new WeatherDataService();
-            var menuService = new MenuService(menuManager, weatherDataService);
+            var fileService = new FileService();
+            var menuService = new MenuService(menuManager, weatherDataService, fileService);
 
             var mainMenu = new MainMenu(menuManager);
             var insideMenu = new InsideMenu(menuManager, menuService);

@@ -14,10 +14,12 @@ namespace WeatherData.Application.Services
     {
         private readonly MenuManager _menuManager;
         private readonly WeatherDataService _data;
-        public MenuService(MenuManager menuManager, WeatherDataService weatherDataService)
+        private readonly FileService _fileService;
+        public MenuService(MenuManager menuManager, WeatherDataService weatherDataService, FileService fileService)
         {
             _menuManager = menuManager;
             _data = weatherDataService;
+            _fileService = fileService;
         }
 
         public MenuState HandleAvgTempBasedOnDate(string location)
@@ -79,14 +81,7 @@ namespace WeatherData.Application.Services
             return MenuState.None;
         }
 
-        public MenuState HandleMoldRiskAlgorithm()
-        {
-            var result = MoldHelpers.MoldAlgorithmAsString();
-
-            _menuManager.RenderResult(result);
-
-            return MenuState.None;
-        }
+        
 
         public MenuState HandleMeterologicalSeason()
         {
@@ -98,5 +93,62 @@ namespace WeatherData.Application.Services
 
             return MenuState.None;
         }
+
+
+
+        // Read file
+        public MenuState ReadAvgValuePerMonthFile(string valueGroup)
+        {
+            var result = _fileService.ReadFromFile($"{valueGroup}.txt");
+
+            _menuManager.RenderResult(result);
+
+            return MenuState.None;
+        }
+        public MenuState ReadMoldRiskAlgorithm()
+        {
+            var result = _fileService.ReadFromFile("moldriskalgorithm.txt");
+
+            _menuManager.RenderResult(result);
+
+            return MenuState.None;
+        }
+        public MenuState ReadMeterologicalSeason()
+        {
+            var result = _fileService.ReadFromFile("meterologicalseason.txt");
+
+            _menuManager.RenderResult(result);
+
+            return MenuState.None;
+        }
+
+        // Write file
+        public MenuState WriteAvgValuePerMonthFile(string valueGroup)
+        {
+            var result = _data.BuildDataForTextFile(valueGroup);
+
+            _fileService.WriteToFile($"{valueGroup}.txt", result);
+
+            return MenuState.None;
+        }
+        public MenuState WriteMoldRiskAlgorithm()
+        {
+            var result = MoldHelpers.MoldAlgorithmAsString();
+
+            _fileService.WriteToFile("moldriskalgorithm.txt", result);
+
+            return MenuState.None;
+        }
+        public MenuState WriteMeterologicalSeason()
+        {
+            var autumnMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Autumn);
+            var winterMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Winter);
+            var resultList = new List<string> { autumnMeteroDate, winterMeteroDate };
+
+            _fileService.WriteToFile("meterologicalseason.txt", resultList);
+
+            return MenuState.None;
+        }
+
     }
 }

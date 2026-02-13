@@ -30,12 +30,14 @@ namespace WeatherData.Application.Menu
 
             switch ((InsideMenuOption)selected)
             {
-                case InsideMenuOption.Avg_temp_based_on_date: return _menuService.HandleAvgTempBasedOnDate("Inne");
-                case InsideMenuOption.Avg_temp_hottest_to_coldest_day: return _menuService.HandleHotestToColdestDates("Inne");
-                case InsideMenuOption.Avg_humidity_dryest_to_most_humid_day: return _menuService.HandleDryToHumidDay("Inne");
-                case InsideMenuOption.Least_to_highest_risk_of_mold: return _menuService.HandleMoldRisk("Inne");
+                case InsideMenuOption.Avg_temp_based_on_date: _menuService.HandleAvgTempBasedOnDate("Inne"); break;
+                case InsideMenuOption.Avg_temp_hottest_to_coldest_day: _menuService.HandleHotestToColdestDates("Inne"); break;
+                case InsideMenuOption.Avg_humidity_dryest_to_most_humid_day: _menuService.HandleDryToHumidDay("Inne"); break;
+                case InsideMenuOption.Least_to_highest_risk_of_mold: _menuService.HandleMoldRisk("Inne"); break;
                 default: throw new NotImplementedException();
             }
+
+            return MenuState.None;
         }
 
     }

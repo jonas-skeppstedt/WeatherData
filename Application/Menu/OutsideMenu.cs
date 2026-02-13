@@ -28,14 +28,16 @@ namespace WeatherData.Application.Menu
 
             switch ((OutsideMenuOption)selected)
             {
-                case OutsideMenuOption.Avg_temp_and_humidity_per_day_based_on_dates: return _menuService.HandleAvgTempBasedOnDate("Ute");
-                case OutsideMenuOption.Avg_temp_hottest_to_coldest_day: return _menuService.HandleHotestToColdestDates("Ute");
-                case OutsideMenuOption.Avg_humidity_dryest_to_most_humid_day: return _menuService.HandleDryToHumidDay("Ute");
-                case OutsideMenuOption.Least_to_highest_risk_of_mold: return _menuService.HandleMoldRisk("Ute");
-                case OutsideMenuOption.Meterological_autumn: return _menuService.HandleMeterologicalSeason(SeasonTemperature.Autumn);
-                case OutsideMenuOption.Meterological_winter: return _menuService.HandleMeterologicalSeason(SeasonTemperature.Winter);
+                case OutsideMenuOption.Avg_temp_and_humidity_per_day_based_on_dates: _menuService.HandleAvgTempBasedOnDate("Ute"); break;
+                case OutsideMenuOption.Avg_temp_hottest_to_coldest_day: _menuService.HandleHotestToColdestDates("Ute"); break;
+                case OutsideMenuOption.Avg_humidity_dryest_to_most_humid_day: _menuService.HandleDryToHumidDay("Ute"); break;
+                case OutsideMenuOption.Least_to_highest_risk_of_mold: _menuService.HandleMoldRisk("Ute"); break;
+                case OutsideMenuOption.Meterological_autumn: _menuService.HandleMeterologicalSeason(SeasonTemperature.Autumn); break;
+                case OutsideMenuOption.Meterological_winter: _menuService.HandleMeterologicalSeason(SeasonTemperature.Winter); break;
                 default: throw new NotImplementedException();
             }
+
+            return MenuState.None;
         }
     }
 }

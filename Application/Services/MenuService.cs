@@ -20,7 +20,8 @@ namespace WeatherData.Application.Services
             _data = weatherDataService;
         }
 
-        public MenuState HandleAvgTempBasedOnDate(string location)
+        // InsideMenu & OutsideMenu methods
+        public void HandleAvgTempBasedOnDate(string location)
         {
             string date = "";
             var regex = new Regex(@"\d{4}-\d{2}-\d{2}");
@@ -34,44 +35,34 @@ namespace WeatherData.Application.Services
             string avgTemp = _data.AvgTemperatureDay(date, location);
 
             _menuManager.RenderResult(avgTemp);
-
-            return MenuState.None;
         }
-        public MenuState HandleHotestToColdestDates(string location)
+        public void HandleHotestToColdestDates(string location)
         {
             var result = _data.HotToColdestDay(location);
 
             _menuManager.RenderResult(result);
-
-            return MenuState.None;
         }
-        public MenuState HandleDryToHumidDay(string location)
+        public void HandleDryToHumidDay(string location)
         {
             var result = _data.DryToHumidDay(location);
 
             _menuManager.RenderResult(result);
-
-            return MenuState.None;
         }
-        public MenuState HandleMeterologicalSeason(SeasonTemperature e)
+        public void HandleMeterologicalSeason(SeasonTemperature e)
         {
             var result = _data.MeterologicalSeason(e);
 
             _menuManager.RenderResult(result);
-
-            return MenuState.None;
         }
-        public MenuState HandleMoldRisk(string location)
+        public void HandleMoldRisk(string location)
         {
             var result = _data.LeastToHighestMoldRisk(location);
 
             _menuManager.RenderResult(result);
-
-            return MenuState.None;
         }
 
 
-        // Read file
+        // OverviewMenu: Read file
         public void ReadResultFromFile(string valueGroup)
         {
             string fileName = valueGroup.Contains(".txt")
@@ -84,7 +75,7 @@ namespace WeatherData.Application.Services
         }
 
 
-        // Write file
+        // OverviewMenu: Write file
         public void WriteAvgValuePerMonthFile(string valueGroup)
         {
             var result = _data.BuildDataForTextFile(valueGroup);

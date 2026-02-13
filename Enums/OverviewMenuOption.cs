@@ -12,6 +12,7 @@ namespace WeatherData.Enums
         Avg_humidity_outside_and_inside_per_month,
         Avg_moldrisk_outside_and_inside_per_month,
         Meterological_seasons_2016,
-        Mold_risk_algorithm
+        Mold_risk_algorithm,
+        Full_textfile
     }
 }

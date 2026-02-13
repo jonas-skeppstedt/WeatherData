@@ -26,7 +26,7 @@ namespace WeatherData.Application.Services
         // Read File with specified date period
         private List<string> GetSpecifiedData()
         {
-            List<string> basetempdata = Helpers.FileReader.ReadLines(Path.Combine(AppContext.BaseDirectory, "Resources", "tempdata.txt"));
+            List<string> basetempdata = Helpers.FileReader.ReadFromFile("tempdata.txt");
             var regex = new Regex(@"(2016-(0[6-9]|1[0-2])-\d{2})");
 
             List<string> tempdata = new List<string>();

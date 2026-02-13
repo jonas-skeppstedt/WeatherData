@@ -8,14 +8,37 @@ namespace WeatherData.Helpers
 {
     internal static class FileReader
     {
-        public static List<string> ReadLines(string filePath)
-        {
-            if (File.Exists(filePath))
-            {
-                return File.ReadAllLines(filePath).ToList();
-            }
+        private static string path = "../../../Resources/";
 
-            throw new Exception($"No file found on filepath");
+        public static List<string> ReadFromFile(string fileName)
+        {
+            var fullPath = Path.Combine(path, fileName);
+            if (!File.Exists(fullPath))
+                throw new Exception("No file found on filepath");
+
+            var fileList = new List<string>();
+            using (var reader = new StreamReader(fullPath))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    fileList.Add(line);
+                }
+            }
+            return fileList;
+        }
+
+
+        public static void WriteToFile(string fileName, List<string> text)
+        {
+            var fullPath = Path.Combine(path, fileName);
+            using (StreamWriter streamWriter = new StreamWriter(fullPath))
+            {
+                foreach (var row in text)
+                {
+                    streamWriter.WriteLine(row);
+                }
+            }
         }
     }
 }

@@ -34,6 +34,7 @@ namespace WeatherData.Application.Menu
                 case OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month: return _menuService.HandleAvgValuePerMonth("moldrisk");
                 case OverviewMenuOption.Meterological_seasons_2016: return _menuService.HandleMeterologicalSeason();
                 case OverviewMenuOption.Mold_risk_algorithm: return _menuService.HandleMoldRiskAlgorithm();
+                case OverviewMenuOption.Full_textfile: return MenuState.None;
                 default: throw new NotImplementedException();
             }
         }

@@ -69,7 +69,7 @@ namespace WeatherData.Application.Services
 
             return MenuState.None;
         }
-
+        // overview
         public MenuState HandleAvgValuePerMonth(string valueGroup)
         {
             var result = _data.BuildDataForTextFile(valueGroup);
@@ -84,6 +84,17 @@ namespace WeatherData.Application.Services
             var result = MoldHelpers.MoldAlgorithmAsString();
 
             _menuManager.RenderResult(result);
+
+            return MenuState.None;
+        }
+
+        public MenuState HandleMeterologicalSeason()
+        {
+            var autumnMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Autumn);
+            var winterMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Winter);
+            var resultList = new List<string> { autumnMeteroDate, winterMeteroDate };
+
+            _menuManager.RenderResult(resultList);
 
             return MenuState.None;
         }

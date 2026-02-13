@@ -190,7 +190,7 @@ namespace WeatherData.Application.Services
                 break;
             }
 
-            return result;
+            return $"{temp} {result}";
         }
 
 

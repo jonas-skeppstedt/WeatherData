@@ -32,7 +32,7 @@ namespace WeatherData.Application.Menu
                 case OverviewMenuOption.Avg_temp_outside_and_inside_per_month: return _menuService.HandleAvgValuePerMonth("temp");
                 case OverviewMenuOption.Avg_humidity_outside_and_inside_per_month: return _menuService.HandleAvgValuePerMonth("humidity");
                 case OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month: return _menuService.HandleAvgValuePerMonth("moldrisk");
-                case OverviewMenuOption.Meterological_season_2016: return MenuState.None;
+                case OverviewMenuOption.Meterological_seasons_2016: return _menuService.HandleMeterologicalSeason();
                 case OverviewMenuOption.Mold_risk_algorithm: return _menuService.HandleMoldRiskAlgorithm();
                 default: throw new NotImplementedException();
             }

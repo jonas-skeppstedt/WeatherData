@@ -29,42 +29,64 @@ namespace WeatherData.Application.Menu
 
             switch ((OverviewMenuOption)selected)
             {
-                case OverviewMenuOption.Avg_temp_outside_and_inside_per_month: return HandleAvgValuePerMonth("temperature");
-                case OverviewMenuOption.Avg_humidity_outside_and_inside_per_month: return HandleAvgValuePerMonth("humidity");
-                case OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month: return HandleAvgValuePerMonth("moldrisk");
-                case OverviewMenuOption.Meterological_seasons_2016: return HandleMeterologicalSeason();
-                case OverviewMenuOption.Mold_risk_algorithm: return HandleMoldRiskAlgorithm();
-                case OverviewMenuOption.Full_textfile: return HandleFullFile();
+                case OverviewMenuOption.Avg_temp_outside_and_inside_per_month: HandleAvgValuePerMonth("temperature"); break;
+                case OverviewMenuOption.Avg_humidity_outside_and_inside_per_month: HandleAvgValuePerMonth("humidity"); break;
+                case OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month: HandleAvgValuePerMonth("moldrisk"); break;
+                case OverviewMenuOption.Meterological_seasons_2016: HandleMeterologicalSeason(); break;
+                case OverviewMenuOption.Mold_risk_algorithm: HandleMoldRiskAlgorithm(); break;
+                case OverviewMenuOption.Full_textfile: HandleFullFile(); break;
                 default: throw new NotImplementedException();
+            }
+
+            return MenuState.None;
+        }
+
+        private void HandleAvgValuePerMonth(string valueGroup)
+        {
+            if (_menuManager.overviewMenuAlternative == "(READ)")
+            {
+                _menuService.ReadResultFromFile(valueGroup);
+            }
+            else
+            {
+                _menuService.WriteAvgValuePerMonthFile(valueGroup);
             }
         }
 
-        private MenuState HandleAvgValuePerMonth(string valueGroup)
+        private void HandleMoldRiskAlgorithm()
         {
-            return _menuManager.overviewMenuAlternative == "(READ)"
-                ? _menuService.ReadAvgValuePerMonthFile(valueGroup)
-                : _menuService.WriteAvgValuePerMonthFile(valueGroup);
+            if (_menuManager.overviewMenuAlternative == "(READ)")
+            {
+                _menuService.ReadResultFromFile("moldriskalgorithm.txt");
+            }
+            else
+            {
+                _menuService.WriteMoldRiskAlgorithm();
+            }
         }
 
-        private MenuState HandleMoldRiskAlgorithm()
+        private void HandleMeterologicalSeason()
         {
-            return _menuManager.overviewMenuAlternative == "(READ)"
-                ? _menuService.ReadMoldRiskAlgorithm()
-                : _menuService.WriteMoldRiskAlgorithm();
+            if (_menuManager.overviewMenuAlternative == "(READ)")
+            {
+                _menuService.ReadResultFromFile("meterologicalseason.txt");
+            }
+            else
+            {
+                _menuService.WriteMeterologicalSeason();
+            }
         }
 
-        private MenuState HandleMeterologicalSeason()
+        private void HandleFullFile()
         {
-            return _menuManager.overviewMenuAlternative == "(READ)"
-                ? _menuService.ReadMeterologicalSeason()
-                : _menuService.WriteMeterologicalSeason();
-        }
-
-        private MenuState HandleFullFile()
-        {
-            return _menuManager.overviewMenuAlternative == "(READ)"
-                ? _menuService.ReadFullFile()
-                : _menuService.WriteFullFile();
+            if (_menuManager.overviewMenuAlternative == "(READ)")
+            {
+                _menuService.ReadResultFromFile("fullfile.txt");
+            }
+            else
+            {
+                _menuService.WriteFullFile();
+            }
         }
 
     }

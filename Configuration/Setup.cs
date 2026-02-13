@@ -16,12 +16,13 @@ namespace WeatherData.Startup
         public static WeatherApplication Configure()
         {
             ConfigureConsole();
+
             var renderer = new Renderer();
+
             var menuManager = new MenuManager(renderer);
 
             var weatherDataService = new WeatherDataService();
-            var fileService = new FileService();
-            var menuService = new MenuService(menuManager, weatherDataService, fileService);
+            var menuService = new MenuService(menuManager, weatherDataService);
 
             var mainMenu = new MainMenu(menuManager);
             var insideMenu = new InsideMenu(menuManager, menuService);
@@ -37,8 +38,7 @@ namespace WeatherData.Startup
             menuManager.SetMenu(overviewMenu);
             menuManager.SetMenu(exitMenu);
 
-            var weatherApplication = new WeatherApplication(menuManager);
-            return weatherApplication;
+            return new WeatherApplication(menuManager);
         }
 
         private static void ConfigureConsole()

@@ -14,12 +14,10 @@ namespace WeatherData.Application.Services
     {
         private readonly MenuManager _menuManager;
         private readonly WeatherDataService _data;
-        private readonly FileService _fileService;
-        public MenuService(MenuManager menuManager, WeatherDataService weatherDataService, FileService fileService)
+        public MenuService(MenuManager menuManager, WeatherDataService weatherDataService)
         {
             _menuManager = menuManager;
             _data = weatherDataService;
-            _fileService = fileService;
         }
 
         public MenuState HandleAvgTempBasedOnDate(string location)
@@ -29,7 +27,7 @@ namespace WeatherData.Application.Services
 
             do
             {
-                date = _menuManager.RenderPromt("Enter a valid date (yyyy-MM-dd): "); // Save promt as property DRY?
+                date = _menuManager.RenderPrompt("Enter a valid date (yyyy-MM-dd): "); // Save prompt as property DRY?
 
             } while (string.IsNullOrEmpty(date) || !regex.Match(date).Success);
 
@@ -71,93 +69,43 @@ namespace WeatherData.Application.Services
 
             return MenuState.None;
         }
-        // overview
-        public MenuState HandleAvgValuePerMonth(string valueGroup)
-        {
-            var result = _data.BuildDataForTextFile(valueGroup);
-
-            _menuManager.RenderResult(result);
-
-            return MenuState.None;
-        }
-
-        
-
-        public MenuState HandleMeterologicalSeason()
-        {
-            var autumnMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Autumn);
-            var winterMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Winter);
-            var resultList = new List<string> { autumnMeteroDate, winterMeteroDate };
-
-            _menuManager.RenderResult(resultList);
-
-            return MenuState.None;
-        }
-
 
 
         // Read file
-        public MenuState ReadAvgValuePerMonthFile(string valueGroup)
+        public void ReadResultFromFile(string valueGroup)
         {
-            var result = _fileService.ReadFromFile($"{valueGroup}.txt");
+            string fileName = valueGroup.Contains(".txt")
+                ? valueGroup
+                : $"{valueGroup}.txt";
+
+            var result = FileHelper.ReadFromFile(fileName);
 
             _menuManager.RenderResult(result);
-
-            return MenuState.None;
         }
-        public MenuState ReadMoldRiskAlgorithm()
-        {
-            var result = _fileService.ReadFromFile("moldriskalgorithm.txt");
 
-            _menuManager.RenderResult(result);
-
-            return MenuState.None;
-        }
-        public MenuState ReadMeterologicalSeason()
-        {
-            var result = _fileService.ReadFromFile("meterologicalseason.txt");
-
-            _menuManager.RenderResult(result);
-
-            return MenuState.None;
-        }
-        public MenuState ReadFullFile()
-        {
-            var result = _fileService.ReadFromFile("fullfile.txt");
-
-            _menuManager.RenderResult(result);
-
-            return MenuState.None;
-        }
 
         // Write file
-        public MenuState WriteAvgValuePerMonthFile(string valueGroup)
+        public void WriteAvgValuePerMonthFile(string valueGroup)
         {
             var result = _data.BuildDataForTextFile(valueGroup);
 
-            _fileService.WriteToFile($"{valueGroup}.txt", result);
-
-            return MenuState.None;
+            FileHelper.WriteToFile($"{valueGroup}.txt", result);
         }
-        public MenuState WriteMoldRiskAlgorithm()
+        public void WriteMoldRiskAlgorithm()
         {
             var result = MoldHelpers.MoldAlgorithmAsString();
 
-            _fileService.WriteToFile("moldriskalgorithm.txt", result);
-
-            return MenuState.None;
+            FileHelper.WriteToFile("moldriskalgorithm.txt", result);
         }
-        public MenuState WriteMeterologicalSeason()
+        public void WriteMeterologicalSeason()
         {
             var autumnMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Autumn);
             var winterMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Winter);
             var resultList = new List<string> { autumnMeteroDate, winterMeteroDate };
 
-            _fileService.WriteToFile("meterologicalseason.txt", resultList);
-
-            return MenuState.None;
+            FileHelper.WriteToFile("meterologicalseason.txt", resultList);
         }
-        public MenuState WriteFullFile()
+        public void WriteFullFile()
         {
             var result = new List<string>();
 
@@ -175,9 +123,7 @@ namespace WeatherData.Application.Services
             result.Add(autumnMeteroDate);
             result.Add(winterMeteroDate);
 
-            _fileService.WriteToFile("fullfile.txt", result);
-
-            return MenuState.None;
+            FileHelper.WriteToFile("fullfile.txt", result);
         }
 
     }

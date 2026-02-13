@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WeatherData.Helpers
 {
-    internal static class FileReader
+    internal static class FileHelper
     {
         private static string path = "../../../Resources/";
 
@@ -33,7 +33,7 @@ namespace WeatherData.Helpers
             return fileList;
         }
 
-
+        
         public static void WriteToFile(string fileName, List<string> text)
         {
             var fullPath = Path.Combine(path, fileName);

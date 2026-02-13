@@ -48,10 +48,10 @@ namespace WeatherData.Application.Presentation
             return selection;
         }
 
-        public string RenderPromt(string promt)
+        public string RenderPrompt(string prompt)
         {
             ClearConsoleFull();
-            Console.Write(promt);
+            Console.Write(prompt);
 
             Console.CursorVisible = true;
             string input = Console.ReadLine();

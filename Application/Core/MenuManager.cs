@@ -27,12 +27,6 @@ namespace WeatherData.Application.Core
             _menus.Add(menu.Type, menu);
         }
 
-        public MenuState NavigateTo(MenuType menu)
-        {
-            _stack.Push(menu);
-            return MenuState.Navigate;
-        }
-
         public void Run()
         {
             _stack.Push(MenuType.MainMenu);
@@ -53,25 +47,30 @@ namespace WeatherData.Application.Core
                 }
             }
         }
+        public MenuState NavigateTo(MenuType menu)
+        {
+            _stack.Push(menu);
+            return MenuState.Navigate;
+        }
 
+
+        // Presentation
         public int RenderMenu<T>(string menuHeader) where T : Enum
         {
             return _renderer.RenderMenu<T>(menuHeader);
         }
-
-        public string RenderPromt(string promt)
+        public string RenderPrompt(string prompt)
         {
-            return _renderer.RenderPromt(promt);
+            return _renderer.RenderPrompt(prompt);
         }
-
         public void RenderResult(string result)
         {
             _renderer.RenderResult(result);
         }
-
         public void RenderResult(List<string> result)
         {
             _renderer.RenderResult(result);
         }
+
     }
 }

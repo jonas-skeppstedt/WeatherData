@@ -121,6 +121,14 @@ namespace WeatherData.Application.Services
 
             return MenuState.None;
         }
+        public MenuState ReadFullFile()
+        {
+            var result = _fileService.ReadFromFile("fullfile.txt");
+
+            _menuManager.RenderResult(result);
+
+            return MenuState.None;
+        }
 
         // Write file
         public MenuState WriteAvgValuePerMonthFile(string valueGroup)
@@ -146,6 +154,28 @@ namespace WeatherData.Application.Services
             var resultList = new List<string> { autumnMeteroDate, winterMeteroDate };
 
             _fileService.WriteToFile("meterologicalseason.txt", resultList);
+
+            return MenuState.None;
+        }
+        public MenuState WriteFullFile()
+        {
+            var result = new List<string>();
+
+            var temp = _data.BuildDataForTextFile("temperature");
+            var humidity = _data.BuildDataForTextFile("humidity");
+            var moldRisk = _data.BuildDataForTextFile("moldrisk");
+            var moldRiskAlgorithm = MoldHelpers.MoldAlgorithmAsString();
+            var autumnMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Autumn);
+            var winterMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Winter);
+
+            result.AddRange(temp);
+            result.AddRange(humidity);
+            result.AddRange(moldRisk);
+            result.AddRange(moldRiskAlgorithm);
+            result.Add(autumnMeteroDate);
+            result.Add(winterMeteroDate);
+
+            _fileService.WriteToFile("fullfile.txt", result);
 
             return MenuState.None;
         }

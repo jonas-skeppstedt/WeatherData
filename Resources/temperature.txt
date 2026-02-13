@@ -1,4 +1,4 @@
-Inne
+Inside temperature
 	06: 24,70 degrees
 	07: 26,28 degrees
 	08: 25,57 degrees
@@ -6,7 +6,7 @@ Inne
 	10: 22,41 degrees
 	11: 22,78 degrees
 	12: 21,84 degrees
-Ute
+Outside temperature
 	06: 15,85 degrees
 	07: 20,24 degrees
 	08: 18,07 degrees

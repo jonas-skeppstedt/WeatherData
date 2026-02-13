@@ -48,7 +48,7 @@ namespace WeatherData.Application.Services
         // Temperature
         public string AvgTemperatureDay(string date, string location)
         {
-            var regex = new Regex($@"(?<date>{date}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
+            var regex = new Regex($@"(?<date>{date}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temperature>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
 
             List<double> temperatures = new List<double>();
 
@@ -58,7 +58,7 @@ namespace WeatherData.Application.Services
 
                 if (match.Success)
                 {
-                    temperatures.Add(double.Parse(match.Groups["temp"].Value.Replace(".", ",")));
+                    temperatures.Add(double.Parse(match.Groups["temperature"].Value.Replace(".", ",")));
                 }
             }
 
@@ -102,11 +102,11 @@ namespace WeatherData.Application.Services
         }
         public List<string> HotToColdestDay(string location)
         {
-            var dateAndTemperature = BuildBaseDictionary(location, "temp");
+            var dateAndTemperature = BuildBaseDictionary(location, "temperature");
 
             var avgTempPerDate = BuildAverageDictionary(dateAndTemperature);
 
-            List<string> result = avgTempPerDate.OrderByDescending(d => d.Value).Select(d => $"Date: {d.Key} average temp: {d.Value:F2} degrees").ToList();
+            List<string> result = avgTempPerDate.OrderByDescending(d => d.Value).Select(d => $"Date: {d.Key} average temperature: {d.Value:F2} degrees").ToList();
 
             return result;
         }
@@ -158,7 +158,7 @@ namespace WeatherData.Application.Services
         public string MeterologicalSeason(SeasonTemperature temp)
         {
 
-            var tempDict = BuildBaseDictionary("Ute", "temp");
+            var tempDict = BuildBaseDictionary("Ute", "temperature");
 
             var avgTempDict = BuildAverageDictionary(tempDict);
 
@@ -222,19 +222,19 @@ namespace WeatherData.Application.Services
 
             string value = valueGroup switch
             {
-                "temp" => " degrees",
-                "humidity" => "%",
+                "temperature" => " degrees",
+                "humidity" => "% humidity",
                 "moldrisk" => "% moldrisk",
                 _ => throw new NotImplementedException()
             };
 
             List<string> list = new();
-            list.Add("Inne");
+            list.Add($"Inside {valueGroup}");
             foreach (var kv in monthAverages)
             {
                 list.Add($"\t{kv.Key}: {kv.Value:F2}{value}");
             }
-            list.Add("Ute");
+            list.Add($"Outside {valueGroup}");
             foreach (var kv in monthAverages2)
             {
                 list.Add($"\t{kv.Key}: {kv.Value:F2}{value}");
@@ -245,7 +245,7 @@ namespace WeatherData.Application.Services
 
         private Dictionary<string, List<double>> BuildBaseDictionary(string location, string valueGroup)
         {
-            var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
+            var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temperature>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
             var dateAndValue = new Dictionary<string, List<double>>();
 
             foreach (string row in _tempdata)
@@ -256,7 +256,7 @@ namespace WeatherData.Application.Services
                 {
                     string date = match.Groups["date"].Value;
                     double value = valueGroup == "moldrisk"
-                        ? MoldHelpers.MoldRisk(double.Parse(match.Groups["temp"].Value.Replace(".", ",")), double.Parse(match.Groups["humidity"].Value.Replace(".", ",")))
+                        ? MoldHelpers.MoldRisk(double.Parse(match.Groups["temperature"].Value.Replace(".", ",")), double.Parse(match.Groups["humidity"].Value.Replace(".", ",")))
                         : double.Parse(match.Groups[valueGroup].Value.Replace(".", ","));
 
                     if (dateAndValue.ContainsKey(date))

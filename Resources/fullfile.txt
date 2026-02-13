@@ -1,0 +1,58 @@
+Inside temperature
+	06: 24,70 degrees
+	07: 26,28 degrees
+	08: 25,57 degrees
+	09: 23,31 degrees
+	10: 22,41 degrees
+	11: 22,78 degrees
+	12: 21,84 degrees
+Outside temperature
+	06: 15,85 degrees
+	07: 20,24 degrees
+	08: 18,07 degrees
+	09: 16,16 degrees
+	10: 8,18 degrees
+	11: 3,31 degrees
+	12: 2,51 degrees
+Inside humidity
+	06: 28,76% humidity
+	07: 41,63% humidity
+	08: 34,60% humidity
+	09: 41,60% humidity
+	10: 27,27% humidity
+	11: 19,07% humidity
+	12: 15,82% humidity
+Outside humidity
+	06: 53,21% humidity
+	07: 52,99% humidity
+	08: 48,60% humidity
+	09: 60,43% humidity
+	10: 64,58% humidity
+	11: 83,49% humidity
+	12: 77,93% humidity
+Inside moldrisk
+	06: 0,00% moldrisk
+	07: 0,00% moldrisk
+	08: 0,00% moldrisk
+	09: 0,00% moldrisk
+	10: 0,00% moldrisk
+	11: 0,00% moldrisk
+	12: 0,00% moldrisk
+Outside moldrisk
+	06: 4,00% moldrisk
+	07: 0,00% moldrisk
+	08: 0,00% moldrisk
+	09: 0,37% moldrisk
+	10: 0,42% moldrisk
+	11: 2,41% moldrisk
+	12: 1,85% moldrisk
+=== MOLD RISK ALGORITHM ===
+
+risk = h * t * 100, where:
+  h = Clamp((relative humidity - 75) / 25, 0, 1)
+  t = Clamp(temperature / 50, 0, 1)
+
+Conditions: min relative humidity 75%, temperature 0–50°C.
+If relative humidity < 75% or temperature outside range: risk = 0.
+Autumn 2016-10-08
+Winter 2016-11-10

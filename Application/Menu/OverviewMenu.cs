@@ -29,12 +29,12 @@ namespace WeatherData.Application.Menu
 
             switch ((OverviewMenuOption)selected)
             {
-                case OverviewMenuOption.Avg_temp_outside_and_inside_per_month: return HandleAvgValuePerMonth("temp");
+                case OverviewMenuOption.Avg_temp_outside_and_inside_per_month: return HandleAvgValuePerMonth("temperature");
                 case OverviewMenuOption.Avg_humidity_outside_and_inside_per_month: return HandleAvgValuePerMonth("humidity");
                 case OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month: return HandleAvgValuePerMonth("moldrisk");
                 case OverviewMenuOption.Meterological_seasons_2016: return HandleMeterologicalSeason();
                 case OverviewMenuOption.Mold_risk_algorithm: return HandleMoldRiskAlgorithm();
-                case OverviewMenuOption.Full_textfile: return MenuState.None;
+                case OverviewMenuOption.Full_textfile: return HandleFullFile();
                 default: throw new NotImplementedException();
             }
         }
@@ -58,6 +58,13 @@ namespace WeatherData.Application.Menu
             return _menuManager.overviewMenuAlternative == "(READ)"
                 ? _menuService.ReadMeterologicalSeason()
                 : _menuService.WriteMeterologicalSeason();
+        }
+
+        private MenuState HandleFullFile()
+        {
+            return _menuManager.overviewMenuAlternative == "(READ)"
+                ? _menuService.ReadFullFile()
+                : _menuService.WriteFullFile();
         }
 
     }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using WeatherData.Application.Core;
 using WeatherData.Enums;
+using WeatherData.Helpers;
 
 namespace WeatherData.Application.Services
 {
@@ -69,5 +70,22 @@ namespace WeatherData.Application.Services
             return MenuState.None;
         }
 
+        public MenuState HandleAvgValuePerMonth(string valueGroup)
+        {
+            var result = _data.BuildDataForTextFile(valueGroup);
+
+            _menuManager.RenderResult(result);
+
+            return MenuState.None;
+        }
+
+        public MenuState HandleMoldRiskAlgorithm()
+        {
+            var result = MoldHelpers.MoldAlgorithmAsString();
+
+            _menuManager.RenderResult(result);
+
+            return MenuState.None;
+        }
     }
 }

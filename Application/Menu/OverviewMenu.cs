@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -27,12 +27,13 @@ namespace WeatherData.Application.Menu
 
             if (selected == -1) return MenuState.Back;
 
-            switch ((OverviewMenuOption)selected) // Placeholders
+            switch ((OverviewMenuOption)selected)
             {
-                case OverviewMenuOption.A:
-                case OverviewMenuOption.B:
-                case OverviewMenuOption.C:
-                case OverviewMenuOption.D: return MenuState.Back;
+                case OverviewMenuOption.Avg_temp_outside_and_inside_per_month: return _menuService.HandleAvgValuePerMonth("temp");
+                case OverviewMenuOption.Avg_humidity_outside_and_inside_per_month: return _menuService.HandleAvgValuePerMonth("humidity");
+                case OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month: return _menuService.HandleAvgValuePerMonth("moldrisk");
+                case OverviewMenuOption.Meterological_season_2016: return MenuState.None;
+                case OverviewMenuOption.Mold_risk_algorithm: return _menuService.HandleMoldRiskAlgorithm();
                 default: throw new NotImplementedException();
             }
         }

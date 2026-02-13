@@ -8,10 +8,10 @@ namespace WeatherData.Enums
 {
     internal enum OverviewMenuOption
     {
-        A,
-        B,
-        C,
-        D,
-
+        Avg_temp_outside_and_inside_per_month,
+        Avg_humidity_outside_and_inside_per_month,
+        Avg_moldrisk_outside_and_inside_per_month,
+        Meterological_season_2016,
+        Mold_risk_algorithm
     }
 }

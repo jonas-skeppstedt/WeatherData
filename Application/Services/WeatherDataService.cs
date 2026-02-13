@@ -4,10 +4,12 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using WeatherData.Enums;
+using WeatherData.Helpers;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace WeatherData.Application.Services
@@ -155,6 +157,10 @@ namespace WeatherData.Application.Services
         // Meterological information
         public string MeterologicalSeason(SeasonTemperature temp)
         {
+
+            BuildDataForTextFile("temp");
+            Console.ReadKey();
+
             var tempDict = BuildBaseDictionary("Ute", "temp");
 
             var avgTempDict = BuildAverageDictionary(tempDict);
@@ -203,6 +209,43 @@ namespace WeatherData.Application.Services
 
             return avgWeatherInfoPerDate;
         }
+
+
+        public List<string> BuildDataForTextFile(string valueGroup)
+        {
+            var dict = BuildBaseDictionary("Inne", valueGroup);
+            var dict2 = BuildBaseDictionary("Ute", valueGroup);
+
+            var monthAverages = dict
+                .GroupBy(m => m.Key.Substring(5, 2))
+                .ToDictionary(g => g.Key, g => g.SelectMany(kv => kv.Value).Average());
+            var monthAverages2 = dict2
+                .GroupBy(m => m.Key.Substring(5, 2))
+                .ToDictionary(g => g.Key, g => g.SelectMany(kv => kv.Value).Average());
+
+            string value = valueGroup switch
+            {
+                "temp" => " degrees",
+                "humidity" => "%",
+                "moldrisk" => "% moldrisk",
+                _ => throw new NotImplementedException()
+            };
+
+            List<string> list = new();
+            list.Add("Inne");
+            foreach (var kv in monthAverages)
+            {
+                list.Add($"\t{kv.Key}: {kv.Value:F2}{value}");
+            }
+            list.Add("Ute");
+            foreach (var kv in monthAverages2)
+            {
+                list.Add($"\t{kv.Key}: {kv.Value:F2}{value}");
+            }
+            return list;
+        }
+
+
         private Dictionary<string, List<double>> BuildBaseDictionary(string location, string valueGroup)
         {
             var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temp>-?\d*\.\d*).(?<humidity>\d{{1,2}})");
@@ -216,7 +259,7 @@ namespace WeatherData.Application.Services
                 {
                     string date = match.Groups["date"].Value;
                     double value = valueGroup == "moldrisk"
-                        ? MoldRisk(double.Parse(match.Groups["temp"].Value.Replace(".", ",")), double.Parse(match.Groups["humidity"].Value.Replace(".", ",")))
+                        ? MoldHelpers.MoldRisk(double.Parse(match.Groups["temp"].Value.Replace(".", ",")), double.Parse(match.Groups["humidity"].Value.Replace(".", ",")))
                         : double.Parse(match.Groups[valueGroup].Value.Replace(".", ","));
 
                     if (dateAndValue.ContainsKey(date))
@@ -232,22 +275,5 @@ namespace WeatherData.Application.Services
 
             return dateAndValue;
         }
-        private double MoldRisk(double temperatureC, double relativeHumidity)
-        {
-            int minHumidity = 75;
-            int minTemp = 0;
-            int maxTemp = 50;
-
-            if (relativeHumidity < minHumidity || temperatureC < minTemp || temperatureC > maxTemp)
-                return 0;
-
-            double h = Math.Clamp((relativeHumidity - minHumidity) / 25.0, 0.0, 1.0);
-            double t = Math.Clamp(temperatureC / maxTemp, 0.0, 1.0);
-
-            double risk = h * t * 100.0;
-
-            return risk;
-        }
-
     }
 }

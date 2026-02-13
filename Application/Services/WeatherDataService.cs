@@ -158,9 +158,6 @@ namespace WeatherData.Application.Services
         public string MeterologicalSeason(SeasonTemperature temp)
         {
 
-            BuildDataForTextFile("temp");
-            Console.ReadKey();
-
             var tempDict = BuildBaseDictionary("Ute", "temp");
 
             var avgTempDict = BuildAverageDictionary(tempDict);

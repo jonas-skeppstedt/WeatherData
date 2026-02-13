@@ -16,7 +16,7 @@ namespace WeatherData.Application.Presentation
 
             bool selected = false;
             int selection = 0;
-
+            ClearConsoleFull();
             while (!selected)
             {
                 Console.SetCursorPosition(0, 0);
@@ -47,9 +47,10 @@ namespace WeatherData.Application.Presentation
 
             return selection;
         }
+
         public string RenderPromt(string promt)
         {
-            Console.Clear();
+            ClearConsoleFull();
             Console.Write(promt);
 
             Console.CursorVisible = true;
@@ -58,9 +59,10 @@ namespace WeatherData.Application.Presentation
 
             return input;
         }
+
         public void RenderResult(string result)
         {
-            Console.Clear();
+            ClearConsoleFull();
 
             Console.WriteLine(result);
             Console.ForegroundColor = ConsoleColor.DarkGray;
@@ -69,9 +71,10 @@ namespace WeatherData.Application.Presentation
 
             Console.ReadKey(true);
         }
+
         public void RenderResult(List<string> result)
         {
-            Console.Clear();
+            ClearConsoleFull();
 
             foreach (var row in result)
             {
@@ -84,5 +87,10 @@ namespace WeatherData.Application.Presentation
             Console.ReadKey(true);
         }
 
+        private void ClearConsoleFull()
+        {
+            Console.Write("\u001b[3J\u001b[H\u001b[2J");
+          
+        }
     }
 }

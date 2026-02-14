@@ -51,18 +51,18 @@ namespace WeatherData.Application.Core
         }
         protected (bool isValidDate, string? date, string? errorMessage) ReadDateInputAndValidate()
         {
-            var regex = new Regex(@"^\d{4}-\d{2}-\d{2}$"); // Needs finetuning
-
             Console.CursorVisible = true;
-            string date = Console.ReadLine();
+            string input = Console.ReadLine();
             Console.CursorVisible = false;
 
-            if (string.IsNullOrEmpty(date) || !regex.Match(date).Success)
+            bool isValid = DateTime.TryParse(input, out DateTime date);
+
+            if (!isValid)
             {
                 return (false, null, "Invalid input");
             }
 
-            return (true, date, null);
+            return (true, date.ToString("yyyy-MM-dd"), null);
         }
     }
 }

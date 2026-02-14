@@ -14,7 +14,6 @@ namespace WeatherData.Application.Presentation
         public List<string>? List { get; init; }
         public string? MenuHeader { get; init; }
         public int Selection { get; set; }
-        public bool IsPrompt { get; init; }
 
         private RenderItem()
         {
@@ -52,7 +51,6 @@ namespace WeatherData.Application.Presentation
             {
                 Type = RenderItemType.Prompt,
                 String = prompt,
-                IsPrompt = true,
             };
         }
     }

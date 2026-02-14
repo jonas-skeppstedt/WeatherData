@@ -17,19 +17,19 @@ namespace WeatherData.Application.Menu
         {
         }
 
-        public override MenuState Show()
+        public override Task<MenuState> Show()
         {
             int selection = RenderMenuAndHandleInput<ReadOrWriteMenuOption>("Overview menu");
 
             if (IsMenuStateBack(selection)) 
-                return MenuState.Back;
+                return Task.FromResult(MenuState.Back);
 
             _menuManager.ReadOrWriteMenuOption = (ReadOrWriteMenuOption)selection;
 
             return (ReadOrWriteMenuOption)selection switch
             {
                 ReadOrWriteMenuOption.Read or ReadOrWriteMenuOption.Write
-                    => _menuManager.NavigateTo(MenuType.OverviewMenu),
+                    => Task.FromResult(_menuManager.NavigateTo(MenuType.OverviewMenu)),
 
                 _ => throw new NotImplementedException()
             };

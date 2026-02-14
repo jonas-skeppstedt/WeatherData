@@ -6,10 +6,10 @@ namespace WeatherData
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
-            var weatherApplication = Setup.Configure();
-            weatherApplication.Start();
+            var weatherApplication = await Setup.Configure();
+            await weatherApplication.Start();
         }
     }
 }

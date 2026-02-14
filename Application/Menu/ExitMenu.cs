@@ -16,17 +16,17 @@ namespace WeatherData.Application.Menu
         {
         }
 
-        public override MenuState Show()
+        public override Task<MenuState> Show()
         {
             int selection = RenderMenuAndHandleInput<ExitMenuOption>("Exit menu");
 
             if (IsMenuStateBack(selection)) 
-                return MenuState.Back;
+                return Task.FromResult(MenuState.Back);
 
             return (ExitMenuOption)selection switch
             {
-                ExitMenuOption.Cancel => MenuState.Back,
-                ExitMenuOption.Exit_application => MenuState.Quit,
+                ExitMenuOption.Cancel =>  Task.FromResult(MenuState.Back),
+                ExitMenuOption.Exit_application => Task.FromResult(MenuState.Quit),
                 _ => throw new NotImplementedException()
             };
         }

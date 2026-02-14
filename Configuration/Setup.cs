@@ -13,7 +13,7 @@ namespace WeatherData.Startup
 {
     internal class Setup
     {
-        public static WeatherApplication Configure()
+        public static async Task<WeatherApplication> Configure()
         {
             ConfigureConsole();
 
@@ -21,7 +21,7 @@ namespace WeatherData.Startup
 
             var menuManager = new MenuManager(renderer);
 
-            var weatherDataService = new WeatherDataService();
+            var weatherDataService = await WeatherDataService.CreateAsync();
             var menuService = new MenuService(weatherDataService);
 
             var mainMenu = new MainMenu(menuManager);

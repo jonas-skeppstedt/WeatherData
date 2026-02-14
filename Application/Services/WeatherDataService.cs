@@ -16,17 +16,28 @@ namespace WeatherData.Application.Services
 {
     internal class WeatherDataService
     {
-        private List<string> _tempdata;
+        //private List<string> _tempdata;
 
-        public WeatherDataService()
+        //public WeatherDataService()
+        //{
+        //    _tempdata = GetSpecifiedData().GetAwaiter().GetResult();
+        //}
+        private readonly List<string> _tempdata;
+
+        private WeatherDataService(List<string> tempdata)
         {
-            _tempdata = GetSpecifiedData();
+            _tempdata = tempdata;
         }
 
-        // Read File with specified date period
-        private List<string> GetSpecifiedData()
+        public static async Task<WeatherDataService> CreateAsync()
         {
-            List<string> basetempdata = Helpers.FileHelper.ReadFromFile("tempdata.txt");
+            var tempdata = await GetSpecifiedData();
+            return new WeatherDataService(tempdata);
+        }
+
+        private static async Task<List<string>> GetSpecifiedData()
+        {
+            List<string> basetempdata = await FileHelper.ReadFromFile("tempdata.txt");
             var regex = new Regex(@"(2016-(0[6-9]|1[0-2])-\d{2})");
 
             List<string> tempdata = new List<string>();
@@ -35,10 +46,16 @@ namespace WeatherData.Application.Services
             {
                 var match = regex.Match(line);
 
-                if (match.Success)
+                if (!match.Success)
                 {
-                    tempdata.Add(line);
+                    continue;
+                    
                 }
+
+                bool isValid = DateTime.TryParse(line, out DateTime date);
+                if (!isValid) continue;
+                        
+                tempdata.Add(line);
             }
 
             return tempdata;

@@ -33,32 +33,32 @@ namespace WeatherData.Application.Services
 
 
         // OverviewMenu: Read file
-        public RenderItem ReadResultFromFile(string fileName) 
-            => RenderItem.ListType(FileHelper.ReadFromFile($"{fileName}.txt"));
+        public async Task<RenderItem> ReadResultFromFile(string fileName) 
+            => RenderItem.ListType(await FileHelper.ReadFromFile($"{fileName}.txt"));
 
 
         // OverviewMenu: Write file
-        public RenderItem WriteAvgValuePerMonthFile(string valueGroup)
+        public async Task<RenderItem> WriteAvgValuePerMonthFile(string valueGroup)
         {
             var result = _data.BuildDataForTextFile(valueGroup);
 
-            return WriteFileAndReturnRenderItem(fileName: valueGroup, result);
+            return await WriteFileAndReturnRenderItem(fileName: valueGroup, result);
         }
-        public RenderItem WriteMoldRiskAlgorithm(string fileName)
+        public async Task<RenderItem> WriteMoldRiskAlgorithm(string fileName)
         {
             var result = MoldHelpers.MoldAlgorithmAsString();
 
-            return WriteFileAndReturnRenderItem(fileName, result);
+            return await WriteFileAndReturnRenderItem(fileName, result);
         }
-        public RenderItem WriteMeterologicalSeason(string fileName)
+        public async Task<RenderItem> WriteMeterologicalSeason(string fileName)
         {
             var autumnMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Autumn);
             var winterMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Winter);
             var result = new List<string> { autumnMeteroDate, winterMeteroDate };
 
-            return WriteFileAndReturnRenderItem(fileName, result);
+            return await WriteFileAndReturnRenderItem(fileName, result);
         }
-        public RenderItem WriteFullFile(string fileName)
+        public async Task<RenderItem> WriteFullFile(string fileName)
         {
             var result = new List<string>();
 
@@ -76,14 +76,14 @@ namespace WeatherData.Application.Services
             result.Add(autumnMeteroDate);
             result.Add(winterMeteroDate);
 
-            return WriteFileAndReturnRenderItem(fileName, result);
+            return await WriteFileAndReturnRenderItem(fileName, result);
         }
         
         
         // Helper
-        private RenderItem WriteFileAndReturnRenderItem(string fileName, List<string> result)
+        private async Task<RenderItem> WriteFileAndReturnRenderItem(string fileName, List<string> result)
         {
-            FileHelper.WriteToFile($"{fileName}.txt", result);
+            await FileHelper.WriteToFile($"{fileName}.txt", result);
 
             return RenderItem.StringType($"Written data to file: {fileName}.txt");
         }

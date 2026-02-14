@@ -21,12 +21,12 @@ namespace WeatherData.Application.Menu
             _menuService = menuService;
         }
 
-        public override MenuState Show()
+        public override Task<MenuState> Show()
         {
             int selection = RenderMenuAndHandleInput<OutsideMenuOption>("Outside menu");
 
             if (IsMenuStateBack(selection)) 
-                return MenuState.Back;
+                return Task.FromResult(MenuState.Back);
 
             var renderItem = (OutsideMenuOption)selection switch
             {
@@ -41,7 +41,7 @@ namespace WeatherData.Application.Menu
 
             _menuManager.Render(renderItem);
 
-            return MenuState.None;
+            return Task.FromResult(MenuState.None);
         }
 
         private RenderItem RenderPromptAndHandleInput()

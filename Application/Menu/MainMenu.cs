@@ -16,14 +16,14 @@ namespace WeatherData.Application.Menu
         {
         }
 
-        public override MenuState Show()
+        public override Task<MenuState> Show()
         {
             int selection = RenderMenuAndHandleInput<MainMenuOption>("Main menu");
 
             if (IsMenuStateBack(selection)) 
                 selection = (int)MainMenuOption.Exit;
 
-            return (MainMenuOption)selection switch
+            var state =  (MainMenuOption)selection switch
             {
                 MainMenuOption.Inside => _menuManager.NavigateTo(MenuType.InsideMenu),
                 MainMenuOption.Outside => _menuManager.NavigateTo(MenuType.OutsideMenu),
@@ -31,6 +31,8 @@ namespace WeatherData.Application.Menu
                 MainMenuOption.Exit => _menuManager.NavigateTo(MenuType.ExitMenu),
                 _ => throw new NotImplementedException(),
             };
+
+            return Task.FromResult(state);
         }
     }
 }

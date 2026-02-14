@@ -5,6 +5,8 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using WeatherData.Application.Core;
+using WeatherData.Application.Interfaces;
+using WeatherData.Application.Presentation;
 using WeatherData.Application.Services;
 using WeatherData.Enums;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -13,32 +15,47 @@ namespace WeatherData.Application.Menu
 {
     internal class InsideMenu : MenuBase
     {
-        
+        public override MenuType Type => MenuType.InsideMenu;
         private readonly MenuService _menuService;
+        
         public InsideMenu(MenuManager menuManager, MenuService menuService) : base(menuManager)
         {
             _menuService = menuService;
         }
 
-        public override MenuType Type => MenuType.InsideMenu;
-
         public override MenuState Show()
         {
-            int selected = _menuManager.RenderMenu<InsideMenuOption>("Inside menu");
+            int selection = RenderMenuAndHandleInput<InsideMenuOption>("Inside menu");
 
-            if (selected == -1) return MenuState.Back;
+            if (IsMenuStateBack(selection)) 
+                return MenuState.Back;
 
-            switch ((InsideMenuOption)selected)
+            var renderItem = (InsideMenuOption)selection switch
             {
-                case InsideMenuOption.Avg_temp_based_on_date: _menuService.HandleAvgTempBasedOnDate("Inne"); break;
-                case InsideMenuOption.Avg_temp_hottest_to_coldest_day: _menuService.HandleHotestToColdestDates("Inne"); break;
-                case InsideMenuOption.Avg_humidity_dryest_to_most_humid_day: _menuService.HandleDryToHumidDay("Inne"); break;
-                case InsideMenuOption.Least_to_highest_risk_of_mold: _menuService.HandleMoldRisk("Inne"); break;
-                default: throw new NotImplementedException();
-            }
+                InsideMenuOption.Avg_temp_based_on_date => RenderPromptAndHandleInput(),
+                InsideMenuOption.Avg_temp_hottest_to_coldest_day => _menuService.HandleHotestToColdestDates("Inne"),
+                InsideMenuOption.Avg_humidity_dryest_to_most_humid_day => _menuService.HandleDryToHumidDay("Inne"),
+                InsideMenuOption.Least_to_highest_risk_of_mold => _menuService.HandleMoldRisk("Inne"),
+                _ => throw new NotImplementedException()
+            };
+
+            _menuManager.Render(renderItem);
 
             return MenuState.None;
         }
 
+        private RenderItem RenderPromptAndHandleInput()
+        {
+            _menuManager.Render(RenderItem.PromptType("Enter a valid date (yyyy-MM-dd): "));
+
+            var (isValidDate, date, errorMessage) = ReadDateInputAndValidate();
+
+            if (!isValidDate)
+            {
+                return RenderItem.StringType(errorMessage!);
+            }
+
+            return _menuService.HandleAvgTempBasedOnDate(date!, "Inne");
+        }
     }
 }

@@ -18,17 +18,17 @@ namespace WeatherData.Application.Menu
 
         public override MenuState Show()
         {
-            int selected = _menuManager.RenderMenu<ExitMenuOption>("Exit menu");
+            int selection = RenderMenuAndHandleInput<ExitMenuOption>("Exit menu");
 
-            if (selected == -1) return MenuState.Back;
+            if (IsMenuStateBack(selection)) 
+                return MenuState.Back;
 
-            switch ((ExitMenuOption)selected)
+            return (ExitMenuOption)selection switch
             {
-                case ExitMenuOption.Cancel: return MenuState.Back;
-                case ExitMenuOption.Exit_application: return MenuState.Quit;
-            }
-
-            return MenuState.None;
+                ExitMenuOption.Cancel => MenuState.Back,
+                ExitMenuOption.Exit_application => MenuState.Quit,
+                _ => throw new NotImplementedException()
+            };
         }
     }
 }

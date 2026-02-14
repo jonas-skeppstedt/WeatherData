@@ -79,7 +79,7 @@ namespace WeatherData.Application.Services
                 {
                     double avgHumidities = AvgHumidityDay(regex, englishLocation);
 
-                    s = $"Average temperature and humidity '{englishLocation}' for the selected date '{date}' is {avgTemp:F2} degrees and {avgHumidities:F2}%!";
+                    s = $"Average temperature and humidity '{englishLocation}' for the selected date '{date}' is {avgTemp:F2} degrees and {avgHumidities:F2}% humidity!";
                 }
 
                 return s;
@@ -206,8 +206,6 @@ namespace WeatherData.Application.Services
 
             return avgWeatherInfoPerDate;
         }
-
-
         public List<string> BuildDataForTextFile(string valueGroup)
         {
             var dict = BuildBaseDictionary("Inne", valueGroup);
@@ -241,8 +239,6 @@ namespace WeatherData.Application.Services
             }
             return list;
         }
-
-
         private Dictionary<string, List<double>> BuildBaseDictionary(string location, string valueGroup)
         {
             var regex = new Regex($@"(?<date>\d{{4}}-\d{{2}}-\d{{2}}).(?<time>\d{{2}}\:\d{{2}}\:\d{{2}}).(?<location>{location}).(?<temperature>-?\d*\.\d*).(?<humidity>\d{{1,2}})");

@@ -15,7 +15,7 @@ namespace WeatherData.Application.Core
         private readonly Renderer _renderer;
         private Dictionary<MenuType, IMenu> _menus = new Dictionary<MenuType, IMenu>();
         private Stack<MenuType> _stack = new Stack<MenuType>();
-        public string overviewMenuAlternative = "";
+        public ReadOrWriteMenuOption? ReadOrWriteMenuOption { get; set; }
 
         public MenuManager(Renderer renderer)
         {
@@ -53,24 +53,7 @@ namespace WeatherData.Application.Core
             return MenuState.Navigate;
         }
 
-
-        // Presentation
-        public int RenderMenu<T>(string menuHeader) where T : Enum
-        {
-            return _renderer.RenderMenu<T>(menuHeader);
-        }
-        public string RenderPrompt(string prompt)
-        {
-            return _renderer.RenderPrompt(prompt);
-        }
-        public void RenderResult(string result)
-        {
-            _renderer.RenderResult(result);
-        }
-        public void RenderResult(List<string> result)
-        {
-            _renderer.RenderResult(result);
-        }
+        public void Render(RenderItem renderItem) => _renderer.Render(renderItem);
 
     }
 }

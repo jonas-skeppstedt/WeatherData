@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using WeatherData.Application.Core;
+using WeatherData.Application.Presentation;
 using WeatherData.Application.Services;
 using WeatherData.Enums;
 
@@ -11,33 +13,49 @@ namespace WeatherData.Application.Menu
 {
     internal class OutsideMenu : MenuBase
     {
-        
+        public override MenuType Type => MenuType.OutsideMenu;
         private readonly MenuService _menuService;
+        
         public OutsideMenu(MenuManager menuManager, MenuService menuService) : base(menuManager)
         {
             _menuService = menuService;
         }
 
-        public override MenuType Type => MenuType.OutsideMenu;
-
         public override MenuState Show()
         {
-            int selected = _menuManager.RenderMenu<OutsideMenuOption>("Outside menu");
+            int selection = RenderMenuAndHandleInput<OutsideMenuOption>("Outside menu");
 
-            if (selected == -1) return MenuState.Back;
+            if (IsMenuStateBack(selection)) 
+                return MenuState.Back;
 
-            switch ((OutsideMenuOption)selected)
+            var renderItem = (OutsideMenuOption)selection switch
             {
-                case OutsideMenuOption.Avg_temp_and_humidity_per_day_based_on_dates: _menuService.HandleAvgTempBasedOnDate("Ute"); break;
-                case OutsideMenuOption.Avg_temp_hottest_to_coldest_day: _menuService.HandleHotestToColdestDates("Ute"); break;
-                case OutsideMenuOption.Avg_humidity_dryest_to_most_humid_day: _menuService.HandleDryToHumidDay("Ute"); break;
-                case OutsideMenuOption.Least_to_highest_risk_of_mold: _menuService.HandleMoldRisk("Ute"); break;
-                case OutsideMenuOption.Meterological_autumn: _menuService.HandleMeterologicalSeason(SeasonTemperature.Autumn); break;
-                case OutsideMenuOption.Meterological_winter: _menuService.HandleMeterologicalSeason(SeasonTemperature.Winter); break;
-                default: throw new NotImplementedException();
-            }
+                OutsideMenuOption.Avg_temp_and_humidity_based_on_date => RenderPromptAndHandleInput(),
+                OutsideMenuOption.Avg_temp_hottest_to_coldest_day => _menuService.HandleHotestToColdestDates("Ute"),
+                OutsideMenuOption.Avg_humidity_dryest_to_most_humid_day => _menuService.HandleDryToHumidDay("Ute"),
+                OutsideMenuOption.Least_to_highest_risk_of_mold => _menuService.HandleMoldRisk("Ute"),
+                OutsideMenuOption.Meterological_autumn => _menuService.HandleMeterologicalSeason(SeasonTemperature.Autumn),
+                OutsideMenuOption.Meterological_winter => _menuService.HandleMeterologicalSeason(SeasonTemperature.Winter),
+                _ => throw new NotImplementedException()
+            };
+
+            _menuManager.Render(renderItem);
 
             return MenuState.None;
+        }
+
+        private RenderItem RenderPromptAndHandleInput()
+        {
+            _menuManager.Render(RenderItem.PromptType("Enter a valid date (yyyy-MM-dd): "));
+
+            var (isValidDate, date, errorMessage) = ReadDateInputAndValidate();
+            
+            if (!isValidDate)
+            {
+                return RenderItem.StringType(errorMessage!);
+            }
+
+            return _menuService.HandleAvgTempBasedOnDate(date!, "Ute");
         }
     }
 }

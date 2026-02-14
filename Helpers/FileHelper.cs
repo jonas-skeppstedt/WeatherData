@@ -9,11 +9,11 @@ namespace WeatherData.Helpers
     internal static class FileHelper
     {
         private static string path = "../../../Resources/";
+        private static string FullPath(string fileName) => Path.Combine(path, fileName);
 
         public static List<string> ReadFromFile(string fileName)
         {
-            var fullPath = Path.Combine(path, fileName);
-            if (!File.Exists(fullPath))
+            if (!File.Exists(FullPath(fileName)))
             {
                 return new List<string>()
                 {
@@ -22,26 +22,27 @@ namespace WeatherData.Helpers
             }
 
             var fileList = new List<string>();
-            using (var reader = new StreamReader(fullPath))
+
+            using (var reader = new StreamReader(FullPath(fileName)))
             {
                 string line;
+
                 while ((line = reader.ReadLine()) != null)
                 {
                     fileList.Add(line);
                 }
             }
+
             return fileList;
         }
-
         
         public static void WriteToFile(string fileName, List<string> text)
         {
-            var fullPath = Path.Combine(path, fileName);
-            using (StreamWriter streamWriter = new StreamWriter(fullPath))
+            using (var writer = new StreamWriter(FullPath(fileName)))
             {
                 foreach (var row in text)
                 {
-                    streamWriter.WriteLine(row);
+                    writer.WriteLine(row);
                 }
             }
         }

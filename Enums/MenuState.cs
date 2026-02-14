@@ -8,9 +8,9 @@ namespace WeatherData.Enums
 {
     internal enum MenuState
     {
-        None = 0,
+        Back = -1,
+        None,
         Navigate,
-        Back,
         Quit,
     }
 }

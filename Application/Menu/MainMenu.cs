@@ -10,28 +10,27 @@ namespace WeatherData.Application.Menu
 {
     internal class MainMenu : MenuBase
     {
+        public override MenuType Type => MenuType.MainMenu;
+
         public MainMenu(MenuManager menuManager) : base(menuManager)
         {
         }
 
-        public override MenuType Type => MenuType.MainMenu;
-
         public override MenuState Show()
         {
-            int selection = _menuManager.RenderMenu<MainMenuOption>("Main menu");
+            int selection = RenderMenuAndHandleInput<MainMenuOption>("Main menu");
 
-            if (selection == -1) selection = (int)MainMenuOption.Exit;
+            if (IsMenuStateBack(selection)) 
+                selection = (int)MainMenuOption.Exit;
 
-            switch ((MainMenuOption)selection)
+            return (MainMenuOption)selection switch
             {
-                case MainMenuOption.Inside: return _menuManager.NavigateTo(MenuType.InsideMenu);
-                case MainMenuOption.Outside: return _menuManager.NavigateTo(MenuType.OutsideMenu);
-                case MainMenuOption.Overview: return _menuManager.NavigateTo(MenuType.ReadOrWriteMenu);
-                case MainMenuOption.Exit: return _menuManager.NavigateTo(MenuType.ExitMenu);
-            }
-
-            return MenuState.None;
+                MainMenuOption.Inside => _menuManager.NavigateTo(MenuType.InsideMenu),
+                MainMenuOption.Outside => _menuManager.NavigateTo(MenuType.OutsideMenu),
+                MainMenuOption.Overview => _menuManager.NavigateTo(MenuType.ReadOrWriteMenu),
+                MainMenuOption.Exit => _menuManager.NavigateTo(MenuType.ExitMenu),
+                _ => throw new NotImplementedException(),
+            };
         }
-
     }
 }

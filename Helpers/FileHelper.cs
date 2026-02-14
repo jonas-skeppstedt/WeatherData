@@ -11,7 +11,7 @@ namespace WeatherData.Helpers
         private static string path = "../../../Resources/";
         private static string FullPath(string fileName) => Path.Combine(path, fileName);
 
-        public static async Task<List<string>> ReadFromFile(string fileName)
+        public static async Task<List<string>> ReadFromFileAsync(string fileName)
         {
             if (!File.Exists(FullPath(fileName)))
             {
@@ -36,7 +36,7 @@ namespace WeatherData.Helpers
             return fileList;
         }
         
-        public static async Task WriteToFile(string fileName, List<string> text)
+        public static async Task WriteToFileAsync(string fileName, List<string> text)
         {
             using (var writer = new StreamWriter(FullPath(fileName)))
             {

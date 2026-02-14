@@ -13,7 +13,7 @@ namespace WeatherData.Startup
 {
     internal class Setup
     {
-        public static async Task<WeatherApplication> Configure()
+        public static async Task<WeatherApplication> ConfigureAsync()
         {
             ConfigureConsole();
 

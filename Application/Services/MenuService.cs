@@ -21,11 +21,11 @@ namespace WeatherData.Application.Services
 
         // InsideMenu & OutsideMenu methods
         public RenderItem HandleAvgTempBasedOnDate(string date, string location)
-           => RenderItem.StringType(_data.AvgTemperatureDay(date, location));
+           => RenderItem.StringType(_data.AvgTemperatureDate(date, location));
         public RenderItem HandleHotestToColdestDates(string location) 
-            => RenderItem.ListType(_data.HotToColdestDay(location));
+            => RenderItem.ListType(_data.HotToColdestDate(location));
         public RenderItem HandleDryToHumidDay(string location) 
-            => RenderItem.ListType(_data.DryToHumidDay(location));
+            => RenderItem.ListType(_data.DryToHumidDate(location));
         public RenderItem HandleMeterologicalSeason(SeasonTemperature e) 
             => RenderItem.StringType(_data.MeterologicalSeason(e));
         public RenderItem HandleMoldRisk(string location) 
@@ -33,34 +33,34 @@ namespace WeatherData.Application.Services
 
 
         // OverviewMenu: Read file
-        public async Task<RenderItem> ReadResultFromFile(string fileName) 
-            => RenderItem.ListType(await FileHelper.ReadFromFile($"{fileName}.txt"));
+        public async Task<RenderItem> ReadResultFromFileAsync(string fileName) 
+            => RenderItem.ListType(await FileHelper.ReadFromFileAsync($"{fileName}.txt"));
 
 
         // OverviewMenu: Write file
-        public async Task<RenderItem> WriteAvgValuePerMonthFile(string valueGroup)
+        public async Task<RenderItem> WriteAvgValuePerMonthFileAsync(string valueGroup)
         {
-            var result = _data.BuildDataForTextFile(valueGroup);
+            var fileContent = _data.BuildDataForTextFile(valueGroup);
 
-            return await WriteFileAndReturnRenderItem(fileName: valueGroup, result);
+            return await WriteFileAndReturnRenderItemAsync(fileName: valueGroup, fileContent);
         }
-        public async Task<RenderItem> WriteMoldRiskAlgorithm(string fileName)
+        public async Task<RenderItem> WriteMoldRiskAlgorithmAsync(string fileName)
         {
-            var result = MoldHelpers.MoldAlgorithmAsString();
+            var fileContent = MoldHelpers.MoldAlgorithmAsString();
 
-            return await WriteFileAndReturnRenderItem(fileName, result);
+            return await WriteFileAndReturnRenderItemAsync(fileName, fileContent);
         }
-        public async Task<RenderItem> WriteMeterologicalSeason(string fileName)
+        public async Task<RenderItem> WriteMeterologicalSeasonAsync(string fileName)
         {
             var autumnMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Autumn);
             var winterMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Winter);
-            var result = new List<string> { autumnMeteroDate, winterMeteroDate };
+            var fileContent = new List<string> { autumnMeteroDate, winterMeteroDate };
 
-            return await WriteFileAndReturnRenderItem(fileName, result);
+            return await WriteFileAndReturnRenderItemAsync(fileName, fileContent);
         }
-        public async Task<RenderItem> WriteFullFile(string fileName)
+        public async Task<RenderItem> WriteFullFileAsync(string fileName)
         {
-            var result = new List<string>();
+            var fileContent = new List<string>();
 
             var temp = _data.BuildDataForTextFile("temperature");
             var humidity = _data.BuildDataForTextFile("humidity");
@@ -69,21 +69,21 @@ namespace WeatherData.Application.Services
             var autumnMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Autumn);
             var winterMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Winter);
 
-            result.AddRange(temp);
-            result.AddRange(humidity);
-            result.AddRange(moldRisk);
-            result.AddRange(moldRiskAlgorithm);
-            result.Add(autumnMeteroDate);
-            result.Add(winterMeteroDate);
+            fileContent.AddRange(temp);
+            fileContent.AddRange(humidity);
+            fileContent.AddRange(moldRisk);
+            fileContent.AddRange(moldRiskAlgorithm);
+            fileContent.Add(autumnMeteroDate);
+            fileContent.Add(winterMeteroDate);
 
-            return await WriteFileAndReturnRenderItem(fileName, result);
+            return await WriteFileAndReturnRenderItemAsync(fileName, fileContent);
         }
         
         
         // Helper
-        private async Task<RenderItem> WriteFileAndReturnRenderItem(string fileName, List<string> result)
+        private async Task<RenderItem> WriteFileAndReturnRenderItemAsync(string fileName, List<string> fileContent)
         {
-            await FileHelper.WriteToFile($"{fileName}.txt", result);
+            await FileHelper.WriteToFileAsync($"{fileName}.txt", fileContent);
 
             return RenderItem.StringType($"Written data to file: {fileName}.txt");
         }

@@ -19,7 +19,7 @@ namespace WeatherData.Application.Core
         }
 
         public abstract MenuType Type { get; }
-        public abstract Task<MenuState> Show();
+        public abstract Task<MenuState> ShowAsync();
 
         protected bool IsMenuStateBack(int selection) => (int)MenuState.Back == selection;
         protected int RenderMenuAndHandleInput<T>(string menuHeader) where T : Enum

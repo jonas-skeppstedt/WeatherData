@@ -10,6 +10,6 @@ namespace WeatherData.Application.Interfaces
     internal interface IMenu
     {
         MenuType Type { get; }
-        Task <MenuState> Show();
+        Task <MenuState> ShowAsync();
     }
 }

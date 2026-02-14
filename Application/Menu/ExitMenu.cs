@@ -16,7 +16,7 @@ namespace WeatherData.Application.Menu
         {
         }
 
-        public override Task<MenuState> Show()
+        public override Task<MenuState> ShowAsync()
         {
             int selection = RenderMenuAndHandleInput<ExitMenuOption>("Exit menu");
 

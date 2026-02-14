@@ -16,9 +16,9 @@ namespace WeatherData.Application
             _menuManager = menuManager;
         }
 
-        public async Task Start()
+        public async Task StartAsync()
         {
-            await _menuManager.Run();
+            await _menuManager.RunAsync();
         }
     }
 }

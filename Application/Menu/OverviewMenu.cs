@@ -20,7 +20,7 @@ namespace WeatherData.Application.Menu
             _menuService = menuService;
         }
 
-        public override async Task<MenuState> Show()
+        public override async Task<MenuState> ShowAsync()
         {
             int selection = RenderMenuAndHandleInput<OverviewMenuOption>($"Overview menu ({_menuManager.ReadOrWriteMenuOption})");
 
@@ -29,12 +29,12 @@ namespace WeatherData.Application.Menu
 
             var renderItem = (OverviewMenuOption)selection switch
             {
-                OverviewMenuOption.Avg_temp_outside_and_inside_per_month => await HandleAvgValuePerMonth("temperature"),
-                OverviewMenuOption.Avg_humidity_outside_and_inside_per_month => await HandleAvgValuePerMonth("humidity"),
-                OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month => await HandleAvgValuePerMonth("moldrisk"),
-                OverviewMenuOption.Meterological_seasons_2016 => await HandleMeterologicalSeason("meterologicalseason"),
-                OverviewMenuOption.Mold_risk_algorithm => await HandleMoldRiskAlgorithm("moldriskalgorithm"),
-                OverviewMenuOption.Full_textfile => await HandleFullFile("fullfile"),
+                OverviewMenuOption.Avg_temp_outside_and_inside_per_month => await HandleAvgValuePerMonthAsync("temperature"),
+                OverviewMenuOption.Avg_humidity_outside_and_inside_per_month => await HandleAvgValuePerMonthAsync("humidity"),
+                OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month => await HandleAvgValuePerMonthAsync("moldrisk"),
+                OverviewMenuOption.Meterological_seasons_2016 => await HandleMeterologicalSeasonAsync("meterologicalseason"),
+                OverviewMenuOption.Mold_risk_algorithm => await HandleMoldRiskAlgorithmAsync("moldriskalgorithm"),
+                OverviewMenuOption.Full_textfile => await HandleFullFileAsync("fullfile"),
                 _ => throw new NotImplementedException(),
             };
 
@@ -43,49 +43,33 @@ namespace WeatherData.Application.Menu
             return MenuState.None;
         }
 
-        private async Task<RenderItem> HandleAvgValuePerMonth(string valueGroup)
+        private Task<RenderItem> HandleAvgValuePerMonthAsync(string valueGroup)
         {
             if (_menuManager.ReadOrWriteMenuOption == ReadOrWriteMenuOption.Read)
-            {
-                return await ReadResultFromFile(valueGroup);
-            }
+                return _menuService.ReadResultFromFileAsync(valueGroup);
 
-            return await _menuService.WriteAvgValuePerMonthFile(valueGroup);
+            return _menuService.WriteAvgValuePerMonthFileAsync(valueGroup);
         }
-
-        private async Task<RenderItem> HandleMeterologicalSeason(string fileName)
+        private Task<RenderItem> HandleMeterologicalSeasonAsync(string fileName)
         {
             if (_menuManager.ReadOrWriteMenuOption == ReadOrWriteMenuOption.Read)
-            {
-                return await ReadResultFromFile(fileName);
-            }
+                return _menuService.ReadResultFromFileAsync(fileName);
 
-            return await _menuService.WriteMeterologicalSeason(fileName);
+            return _menuService.WriteMeterologicalSeasonAsync(fileName);
         }
-
-        private async Task<RenderItem> HandleMoldRiskAlgorithm(string fileName)
+        private Task<RenderItem> HandleMoldRiskAlgorithmAsync(string fileName)
         {
             if (_menuManager.ReadOrWriteMenuOption == ReadOrWriteMenuOption.Read)
-            {
-                return await ReadResultFromFile(fileName);
-            }
+                return _menuService.ReadResultFromFileAsync(fileName);
 
-            return await _menuService.WriteMoldRiskAlgorithm(fileName);
+            return _menuService.WriteMoldRiskAlgorithmAsync(fileName);
         }
-
-        private async Task<RenderItem> HandleFullFile(string fileName)
+        private Task<RenderItem> HandleFullFileAsync(string fileName)
         {
             if (_menuManager.ReadOrWriteMenuOption == ReadOrWriteMenuOption.Read)
-            {
-                return await ReadResultFromFile(fileName);
-            }
+                return _menuService.ReadResultFromFileAsync(fileName);
 
-            return await _menuService.WriteFullFile(fileName);
-        }
-
-        private async Task<RenderItem> ReadResultFromFile(string fileName)
-        {
-            return await _menuService.ReadResultFromFile(fileName);
+            return _menuService.WriteFullFileAsync(fileName);
         }
     }
 }

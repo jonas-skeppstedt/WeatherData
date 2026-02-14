@@ -8,8 +8,8 @@ namespace WeatherData
     {
         static async Task Main(string[] args)
         {
-            var weatherApplication = await Setup.Configure();
-            await weatherApplication.Start();
+            var weatherApplication = await Setup.ConfigureAsync();
+            await weatherApplication.StartAsync();
         }
     }
 }

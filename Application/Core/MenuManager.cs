@@ -27,7 +27,7 @@ namespace WeatherData.Application.Core
             _menus.Add(menu.Type, menu);
         }
 
-        public async Task Run()
+        public async Task RunAsync()
         {
             _stack.Push(MenuType.MainMenu);
 
@@ -36,7 +36,7 @@ namespace WeatherData.Application.Core
                 Console.Clear();
 
                 var currentMenu = _stack.Peek();
-                var menuState = await _menus[currentMenu].Show();
+                var menuState = await _menus[currentMenu].ShowAsync();
 
                 switch (menuState)
                 {

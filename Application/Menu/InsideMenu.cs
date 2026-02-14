@@ -23,7 +23,7 @@ namespace WeatherData.Application.Menu
             _menuService = menuService;
         }
 
-        public override Task<MenuState> Show()
+        public override Task<MenuState> ShowAsync()
         {
             int selection = RenderMenuAndHandleInput<InsideMenuOption>("Inside menu");
 
@@ -51,9 +51,7 @@ namespace WeatherData.Application.Menu
             var (isValidDate, date, errorMessage) = ReadDateInputAndValidate();
 
             if (!isValidDate)
-            {
                 return RenderItem.StringType(errorMessage!);
-            }
 
             return _menuService.HandleAvgTempBasedOnDate(date!, "Inne");
         }

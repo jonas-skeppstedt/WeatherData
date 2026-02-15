@@ -22,7 +22,7 @@ namespace WeatherData.Application.Presentation
                 default: throw new NotImplementedException();
             }
         }
-
+        
         private void ClearConsoleFull()
         {
             Console.Clear();
@@ -50,6 +50,9 @@ namespace WeatherData.Application.Presentation
         }
         private void RenderMenu(List<string> menuAlternatives, string menuHeader, int selection)
         {
+            if (selection == 0)
+                ClearConsoleFull();
+
             Console.WriteLine(menuHeader);
 
             for (int i = 0; i < menuAlternatives.Count; i++)

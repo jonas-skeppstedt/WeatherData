@@ -24,17 +24,16 @@ namespace WeatherData.Application.Menu
         {
             int selection = RenderMenuAndHandleInput<OverviewMenuOption>($"Overview menu ({_menuManager.ReadOrWriteMenuOption})");
 
-            if (IsMenuStateBack(selection)) 
+            if (IsMenuStateBack(selection))
                 return MenuState.Back;
 
-            var renderItem = (OverviewMenuOption)selection switch
+            var menuOption = (OverviewMenuOption)selection;
+            var fileName = GetFileName(menuOption);
+
+            var renderItem = _menuManager.ReadOrWriteMenuOption switch
             {
-                OverviewMenuOption.Avg_temp_outside_and_inside_per_month => await HandleAvgValuePerMonthAsync("temperature"),
-                OverviewMenuOption.Avg_humidity_outside_and_inside_per_month => await HandleAvgValuePerMonthAsync("humidity"),
-                OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month => await HandleAvgValuePerMonthAsync("moldrisk"),
-                OverviewMenuOption.Meterological_seasons_2016 => await HandleMeterologicalSeasonAsync("meterologicalseason"),
-                OverviewMenuOption.Mold_risk_algorithm => await HandleMoldRiskAlgorithmAsync("moldriskalgorithm"),
-                OverviewMenuOption.Full_textfile => await HandleFullFileAsync("fullfile"),
+                ReadOrWriteMenuOption.Read => await _menuService.ReadResultFromFileAsync(fileName),
+                ReadOrWriteMenuOption.Write => await HandleWriteToFileAsync(menuOption, fileName),
                 _ => throw new NotImplementedException(),
             };
 
@@ -43,33 +42,31 @@ namespace WeatherData.Application.Menu
             return MenuState.None;
         }
 
-        private Task<RenderItem> HandleAvgValuePerMonthAsync(string valueGroup)
+        private string GetFileName(OverviewMenuOption menuOption)
         {
-            if (_menuManager.ReadOrWriteMenuOption == ReadOrWriteMenuOption.Read)
-                return _menuService.ReadResultFromFileAsync(valueGroup);
-
-            return _menuService.WriteAvgValuePerMonthFileAsync(valueGroup);
+            return menuOption switch
+            {
+                OverviewMenuOption.Avg_temp_outside_and_inside_per_month => "temperature",
+                OverviewMenuOption.Avg_humidity_outside_and_inside_per_month => "humidity",
+                OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month => "moldrisk",
+                OverviewMenuOption.Meterological_seasons_2016 => "meterologicalseason",
+                OverviewMenuOption.Mold_risk_algorithm => "moldriskalgorithm",
+                OverviewMenuOption.Full_textfile => "fullfile",
+                _ => throw new NotImplementedException()
+            };
         }
-        private Task<RenderItem> HandleMeterologicalSeasonAsync(string fileName)
+        private Task<RenderItem> HandleWriteToFileAsync(OverviewMenuOption menuOption, string fileName)
         {
-            if (_menuManager.ReadOrWriteMenuOption == ReadOrWriteMenuOption.Read)
-                return _menuService.ReadResultFromFileAsync(fileName);
-
-            return _menuService.WriteMeterologicalSeasonAsync(fileName);
-        }
-        private Task<RenderItem> HandleMoldRiskAlgorithmAsync(string fileName)
-        {
-            if (_menuManager.ReadOrWriteMenuOption == ReadOrWriteMenuOption.Read)
-                return _menuService.ReadResultFromFileAsync(fileName);
-
-            return _menuService.WriteMoldRiskAlgorithmAsync(fileName);
-        }
-        private Task<RenderItem> HandleFullFileAsync(string fileName)
-        {
-            if (_menuManager.ReadOrWriteMenuOption == ReadOrWriteMenuOption.Read)
-                return _menuService.ReadResultFromFileAsync(fileName);
-
-            return _menuService.WriteFullFileAsync(fileName);
+            return menuOption switch
+            {
+                OverviewMenuOption.Avg_temp_outside_and_inside_per_month or
+                OverviewMenuOption.Avg_humidity_outside_and_inside_per_month or
+                OverviewMenuOption.Avg_moldrisk_outside_and_inside_per_month => _menuService.WriteAvgValuePerMonthFileAsync(fileName),
+                OverviewMenuOption.Meterological_seasons_2016 => _menuService.WriteMeterologicalSeasonAsync(fileName),
+                OverviewMenuOption.Mold_risk_algorithm => _menuService.WriteMoldRiskAlgorithmAsync(fileName),
+                OverviewMenuOption.Full_textfile => _menuService.WriteFullFileAsync(fileName),
+                _ => throw new NotImplementedException(),
+            };
         }
     }
 }

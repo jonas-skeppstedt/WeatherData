@@ -32,7 +32,7 @@ namespace WeatherData.Application.Services
         private static async Task<List<string>> GetSpecifiedDataAsync()
         {
             List<string> basetempdata = await FileHelper.ReadFromFileAsync("tempdata.txt");
-            var regex = new Regex(@"^(?<date>2016-(0[6-9]|1[0-2])-\d{2}).(?<time>\d{2}:\d{2}:\d{2}).(?<location>Inne|Ute).(?<temperature>-?\d+\.\d+).(?<humidity>\d{1,2})$");
+            var regex = new Regex(@"^(?<date>2016-(0[6-9]|1[0-2])-\d{2}).(?<time>([01]\d|2[0-3]):[0-5]\d:[0-5]\d).(?<location>Inne|Ute).(?<temperature>-?\d+\.\d+).(?<humidity>\d{2})$");
 
             List<string> tempdata = new List<string>();
 
@@ -56,7 +56,7 @@ namespace WeatherData.Application.Services
         // Temperature
         public string AvgTemperatureDate(string date, string location)
         {
-            var regex = new Regex($@"^(?<date>{date}).(?<time>\d{{2}}:\d{{2}}:\d{{2}}).(?<location>{location}).(?<temperature>-?\d+\.\d+).(?<humidity>\d{{1,2}})$");
+            var regex = new Regex($@"^(?<date>{date}).(?<time>([01]\d|2[0-3]):[0-5]\d:[0-5]\d).(?<location>{location}).(?<temperature>-?\d+\.\d+).(?<humidity>\d{{2}})$");
 
             List<double> temperatures = new List<double>();
 
@@ -233,7 +233,7 @@ namespace WeatherData.Application.Services
         //Class helpers
         private Dictionary<string, List<double>> BuildBaseDictionary(string location, string valueGroup)
         {
-            var regex = new Regex($@"^(?<date>2016-(0[6-9]|1[0-2])-\d{{2}}).(?<time>\d{{2}}:\d{{2}}:\d{{2}}).(?<location>{location}).(?<temperature>-?\d+\.\d+).(?<humidity>\d{{1,2}})$");
+            var regex = new Regex($@"^(?<date>2016-(0[6-9]|1[0-2])-\d{{2}}).(?<time>([01]\d|2[0-3]):[0-5]\d:[0-5]\d).(?<location>{location}).(?<temperature>-?\d+\.\d+).(?<humidity>\d{{2}})$");
 
             var dateAndValue = new Dictionary<string, List<double>>();
 

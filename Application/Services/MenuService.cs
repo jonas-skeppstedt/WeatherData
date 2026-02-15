@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -52,34 +53,38 @@ namespace WeatherData.Application.Services
         }
         public async Task<RenderItem> WriteMeterologicalSeasonAsync(string fileName)
         {
-            var autumnMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Autumn);
-            var winterMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Winter);
-            var fileContent = new List<string> { autumnMeteroDate, winterMeteroDate };
+            var autumnMeteroDateTask = Task.Run(() => _data.MeterologicalSeason(SeasonTemperature.Autumn));
+            var winterMeteroDateTask = Task.Run(() => _data.MeterologicalSeason(SeasonTemperature.Winter));
+
+            await Task.WhenAll(autumnMeteroDateTask, winterMeteroDateTask);
+
+            var fileContent = new List<string> { autumnMeteroDateTask.Result, winterMeteroDateTask.Result };
 
             return await WriteFileAndReturnRenderItemAsync(fileName, fileContent);
         }
         public async Task<RenderItem> WriteFullFileAsync(string fileName)
         {
+            var tempTask = Task.Run(() => _data.BuildDataForTextFile("temperature"));
+            var humidityTask = Task.Run(() => _data.BuildDataForTextFile("humidity"));
+            var moldRiskTask = Task.Run(() => _data.BuildDataForTextFile("moldrisk"));
+            var algorithmTask = Task.Run(() => MoldHelpers.MoldAlgorithmAsString());
+            var autumnTask = Task.Run(() => _data.MeterologicalSeason(SeasonTemperature.Autumn));
+            var winterTask = Task.Run(() => _data.MeterologicalSeason(SeasonTemperature.Winter));
+
+            await Task.WhenAll(tempTask, humidityTask, moldRiskTask, algorithmTask, autumnTask, winterTask);
+
             var fileContent = new List<string>();
-
-            var temp = _data.BuildDataForTextFile("temperature");
-            var humidity = _data.BuildDataForTextFile("humidity");
-            var moldRisk = _data.BuildDataForTextFile("moldrisk");
-            var moldRiskAlgorithm = MoldHelpers.MoldAlgorithmAsString();
-            var autumnMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Autumn);
-            var winterMeteroDate = _data.MeterologicalSeason(SeasonTemperature.Winter);
-
-            fileContent.AddRange(temp);
-            fileContent.AddRange(humidity);
-            fileContent.AddRange(moldRisk);
-            fileContent.AddRange(moldRiskAlgorithm);
-            fileContent.Add(autumnMeteroDate);
-            fileContent.Add(winterMeteroDate);
+            fileContent.AddRange(tempTask.Result);
+            fileContent.AddRange(humidityTask.Result);
+            fileContent.AddRange(moldRiskTask.Result);
+            fileContent.AddRange(algorithmTask.Result);
+            fileContent.Add(autumnTask.Result);
+            fileContent.Add(winterTask.Result);
 
             return await WriteFileAndReturnRenderItemAsync(fileName, fileContent);
         }
-        
-        
+
+
         // Helper
         private async Task<RenderItem> WriteFileAndReturnRenderItemAsync(string fileName, List<string> fileContent)
         {

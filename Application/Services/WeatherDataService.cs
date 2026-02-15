@@ -95,7 +95,10 @@ namespace WeatherData.Application.Services
             var dateAndTemperature = BuildBaseDictionary(location, "temperature");
             var avgTempPerDate = BuildAverageDictionary(dateAndTemperature);
 
-            List<string> result = avgTempPerDate.OrderByDescending(d => d.Value).Select(d => $"Date: {d.Key} average temperature: {d.Value:F2} degrees").ToList();
+            List<string> result = avgTempPerDate
+                .OrderByDescending(d => d.Value)
+                .Select(d => $"Date: {d.Key} average temperature: {d.Value:F2} degrees")
+                .ToList();
 
             return result;
         }
@@ -123,7 +126,10 @@ namespace WeatherData.Application.Services
             var dateAndHumidity = BuildBaseDictionary(location, "humidity");
             var avgHumidityPerDate = BuildAverageDictionary(dateAndHumidity);
 
-            List<string> result = avgHumidityPerDate.OrderBy(d => d.Value).Select(d => $"Date: {d.Key} average humidity: {d.Value:F2}%").ToList();
+            List<string> result = avgHumidityPerDate
+                .OrderBy(d => d.Value)
+                .Select(d => $"Date: {d.Key} average humidity: {d.Value:F2}%")
+                .ToList();
 
             return result;
         }
@@ -135,7 +141,10 @@ namespace WeatherData.Application.Services
             var baseDict = BuildBaseDictionary(location, "moldrisk");
             var riskDict = BuildAverageDictionary(baseDict);
 
-            List<string> result = riskDict.OrderBy(d => d.Value).Select(d => $"Date: {d.Key} mold risk: {d.Value:F2}%").ToList();
+            List<string> result = riskDict
+                .OrderBy(d => d.Value)
+                .Select(d => $"Date: {d.Key} mold risk: {d.Value:F2}%")
+                .ToList();
 
             return result;
         }

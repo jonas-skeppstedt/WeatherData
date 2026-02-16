@@ -55,4 +55,4 @@ risk = h * t * 100, where:
 Conditions: min relative humidity 75%, temperature 0–50°C.
 If relative humidity < 75% or temperature outside range: risk = 0.
 Autumn began on 2016-10-08
-Winter began on 2016-11-10
+Winter never began

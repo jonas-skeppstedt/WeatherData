@@ -159,25 +159,26 @@ namespace WeatherData.Application.Services
             DateTime earliestSeasonDate = seasonTemp switch
             {
                 SeasonTemperature.Autumn => new DateTime(2016, 08, 01),
-                SeasonTemperature.Winter => new DateTime(2016, 11, 01),
+                SeasonTemperature.Winter => DateTime.MinValue,
                 _ => throw new NotImplementedException()
             };
 
             string result = "";
-
-            bool success = false;
 
             for (int i = 0; i < avgTempDict.Count - 4; i++)
             {
                 if (DateTime.Parse(avgTempDict.ElementAt(i).Key) < earliestSeasonDate || avgTempDict.ElementAt(i).Value > (int)seasonTemp)
                     continue;
 
-                for (int j = i; j < i + 4; j++)
+                bool success = true;
+
+                for (int j = i; j < i + 5; j++)
                 {
                     if (avgTempDict.ElementAt(j).Value > (int)seasonTemp)
+                    {
+                        success = false;
                         break;
-
-                    success = true;
+                    }
                 }
 
                 if (!success) 
@@ -187,7 +188,9 @@ namespace WeatherData.Application.Services
                 break;
             }
 
-            return $"{seasonTemp} began on {result}";
+            return string.IsNullOrEmpty(result) 
+                ? $"{seasonTemp} never began"
+                : $"{seasonTemp} began on {result}";
         }
 
 

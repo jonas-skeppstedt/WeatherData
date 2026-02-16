@@ -184,7 +184,7 @@ namespace WeatherData.Application.Services
                 if (!success) 
                     continue;
 
-                result = avgTempDict.ElementAt(i + 4).Key;
+                result = avgTempDict.ElementAt(i).Key;
                 break;
             }
 
